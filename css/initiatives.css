@@ -1,0 +1,2705 @@
+/* ============================================================
+   BOICHITRO WELFARE ASSOCIATION
+   INITIATIVES PAGE
+   ============================================================ */
+
+
+/* ============================================================
+   01. DESIGN VARIABLES
+   ============================================================ */
+
+:root {
+
+  --bwa-green: #183c2b;
+  --bwa-green-dark: #10291e;
+  --bwa-green-light: #315b46;
+
+  --bwa-orange: #e67e22;
+  --bwa-orange-dark: #c9630d;
+  --bwa-orange-light: #f3a15b;
+
+  --bwa-cream: #f8f7f2;
+  --bwa-white: #ffffff;
+  --bwa-black: #111111;
+
+  --bwa-text: #626762;
+  --bwa-muted: #858985;
+
+  --bwa-border: rgba(24, 60, 43, 0.12);
+
+  --heading-font:
+    "Playfair Display",
+    Georgia,
+    serif;
+
+  --body-font:
+    "DM Sans",
+    Arial,
+    sans-serif;
+
+  --initiative-width: 1240px;
+
+  --section-space: 115px;
+
+  --transition-fast: 0.25s ease;
+  --transition: 0.4s ease;
+  --transition-slow: 0.7s ease;
+
+  --shadow-soft:
+    0 15px 45px rgba(24, 60, 43, 0.08);
+
+  --shadow-medium:
+    0 25px 60px rgba(24, 60, 43, 0.14);
+
+}
+
+
+/* ============================================================
+   02. PAGE BASE
+   ============================================================ */
+
+.initiatives-page {
+  background: var(--bwa-white);
+  color: var(--bwa-text);
+  font-family: var(--body-font);
+}
+
+
+.initiatives-page *,
+.initiatives-page *::before,
+.initiatives-page *::after {
+  box-sizing: border-box;
+}
+
+
+.initiatives-page img {
+  display: block;
+  max-width: 100%;
+}
+
+
+.initiatives-page a {
+  text-decoration: none;
+}
+
+
+.initiatives-page h1,
+.initiatives-page h2,
+.initiatives-page h3,
+.initiatives-page h4 {
+  font-family: var(--heading-font);
+  font-weight: 500;
+}
+
+
+.initiatives-page section {
+  position: relative;
+}
+
+
+/* ============================================================
+   IMPORTANT
+   ============================================================
+
+   NAVBAR AND FOOTER ARE INTENTIONALLY NOT STYLED HERE.
+
+   They are inherited from:
+       style.css
+
+   This keeps:
+       index.html
+       initiatives.html
+
+   visually consistent.
+
+   DO NOT add .site-nav or .site-footer overrides here.
+   ============================================================ */
+
+
+/* ============================================================
+   03. BUTTON / LINK HELPERS
+   ============================================================ */
+
+.initiatives-page .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+}
+
+
+.initiatives-page .text-link span {
+  display: inline-block;
+
+  transition:
+    transform var(--transition-fast);
+}
+
+
+.initiatives-page .text-link:hover span {
+  transform: translateX(5px);
+}
+
+
+.initiatives-page .text-link.light {
+  color: var(--bwa-white);
+}
+
+
+.initiatives-page .text-link.dark-link {
+  color: var(--bwa-green);
+}
+
+
+/* ============================================================
+   04. HERO
+   SAME VISUAL SYSTEM AS INDEX
+   ============================================================ */
+
+.initiatives-hero {
+
+  position: relative;
+
+  min-height: 100vh;
+  min-height: 100svh;
+
+  overflow: hidden;
+
+  background:
+    var(--bwa-green);
+
+}
+
+
+/* ------------------------------------------------------------
+   Hero background
+   ------------------------------------------------------------ */
+
+.initiatives-hero .hero-bg {
+
+  position: absolute;
+
+  inset: 0;
+
+  background-position:
+    center;
+
+  background-repeat:
+    no-repeat;
+
+  background-size:
+    cover;
+
+}
+
+
+.initiatives-hero-bg {
+
+  background-image:
+    url("../images/banner-large-image2.jpg");
+
+}
+
+
+/* ------------------------------------------------------------
+   Hero overlay
+   ------------------------------------------------------------ */
+
+.initiatives-hero .hero-overlay {
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+
+      rgba(16, 41, 30, 0.93) 0%,
+
+      rgba(16, 41, 30, 0.72) 42%,
+
+      rgba(16, 41, 30, 0.36) 72%,
+
+      rgba(16, 41, 30, 0.12) 100%
+    );
+
+}
+
+
+/* ------------------------------------------------------------
+   Hero content
+   ------------------------------------------------------------ */
+
+.initiatives-hero .hero-content {
+
+  position: relative;
+
+  z-index: 2;
+
+}
+
+
+/* ------------------------------------------------------------
+   Hero eyebrow
+   ------------------------------------------------------------ */
+
+.initiatives-hero .eyebrow {
+
+  display: inline-block;
+
+  margin-bottom: 17px;
+
+  color:
+    var(--bwa-orange-light);
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.20em;
+
+  line-height: 1.4;
+
+  text-transform: uppercase;
+
+}
+
+
+/* ------------------------------------------------------------
+   Hero title
+   ------------------------------------------------------------ */
+
+.initiatives-hero .display-title {
+
+  max-width: 950px;
+
+  margin-bottom: 27px;
+
+  color:
+    var(--bwa-white);
+
+  font-family:
+    var(--heading-font);
+
+  font-size:
+    clamp(3.5rem, 7.5vw, 7.5rem);
+
+  font-weight: 500;
+
+  line-height: 0.98;
+
+  letter-spacing: -0.035em;
+
+}
+
+
+.initiatives-hero .display-title em {
+
+  color:
+    var(--bwa-orange-light);
+
+  font-style:
+    italic;
+
+  font-weight:
+    400;
+
+}
+
+
+/* ------------------------------------------------------------
+   Hero description
+   ------------------------------------------------------------ */
+
+.initiatives-hero .hero-copy {
+
+  max-width: 650px;
+
+  margin-bottom: 35px;
+
+  color:
+    rgba(255, 255, 255, 0.88);
+
+  font-size: 17px;
+
+  line-height: 1.75;
+
+}
+
+
+/* ------------------------------------------------------------
+   Hero actions
+   ------------------------------------------------------------ */
+
+.initiatives-hero .hero-actions {
+
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 28px;
+
+}
+
+
+/* ------------------------------------------------------------
+   Hero scroll
+   ------------------------------------------------------------ */
+
+.initiatives-hero .hero-scroll {
+
+  position: absolute;
+
+  right: 35px;
+
+  bottom: 35px;
+
+  z-index: 3;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  color:
+    rgba(255, 255, 255, 0.75);
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.20em;
+
+  writing-mode:
+    vertical-rl;
+
+}
+
+
+.initiatives-hero .hero-scroll span {
+
+  width: 1px;
+
+  height: 55px;
+
+  background:
+    var(--bwa-orange);
+
+}
+
+
+/* ============================================================
+   05. INTRO STRIP
+   ============================================================ */
+
+.initiative-intro-strip {
+
+  background:
+    var(--bwa-green);
+
+  color:
+    var(--bwa-white);
+
+}
+
+
+.initiative-intro-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    1fr 2fr 1fr;
+
+  align-items: center;
+
+  min-height: 155px;
+
+}
+
+
+/* ------------------------------------------------------------
+   Intro number
+   ------------------------------------------------------------ */
+
+.initiative-intro-number {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+
+  padding-right: 35px;
+
+  border-right:
+    1px solid
+    rgba(255,255,255,0.12);
+
+}
+
+
+.initiative-intro-number span {
+
+  color:
+    var(--bwa-orange-light);
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+
+}
+
+
+.initiative-intro-number strong {
+
+  color:
+    rgba(255,255,255,0.65);
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+
+}
+
+
+/* ------------------------------------------------------------
+   Intro copy
+   ------------------------------------------------------------ */
+
+.initiative-intro-copy {
+
+  padding:
+    0 55px;
+
+}
+
+
+.initiative-intro-copy p {
+
+  max-width: 680px;
+
+  margin: 0;
+
+  color:
+    rgba(255,255,255,0.82);
+
+  font-family:
+    var(--heading-font);
+
+  font-size: 24px;
+
+  line-height: 1.4;
+
+}
+
+
+/* ------------------------------------------------------------
+   Intro labels
+   ------------------------------------------------------------ */
+
+.initiative-intro-note {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+
+  padding-left: 35px;
+
+  border-left:
+    1px solid
+    rgba(255,255,255,0.12);
+
+}
+
+
+.initiative-intro-note span {
+
+  color:
+    var(--bwa-orange-light);
+
+  font-size: 8px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+
+}
+
+
+/* ============================================================
+   06. MAIN INITIATIVES SECTION
+   ============================================================ */
+
+.initiative-grid-section {
+
+  padding:
+    var(--section-space) 0;
+
+  background:
+    var(--bwa-cream);
+
+}
+
+
+/* ------------------------------------------------------------
+   Section heading
+   ------------------------------------------------------------ */
+
+.initiative-section-heading {
+
+  display: grid;
+
+  grid-template-columns:
+    1.1fr 0.9fr;
+
+  align-items: end;
+
+  gap: 70px;
+
+  margin-bottom: 60px;
+
+}
+
+
+.initiative-section-heading .eyebrow {
+
+  margin-bottom: 16px;
+
+  color:
+    var(--bwa-orange-dark);
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.20em;
+
+  text-transform: uppercase;
+
+}
+
+
+.initiative-section-heading h2 {
+
+  max-width: 720px;
+
+  margin: 0;
+
+  color:
+    var(--bwa-green);
+
+  font-family:
+    var(--heading-font);
+
+  font-size:
+    clamp(3rem, 5vw, 5rem);
+
+  font-weight: 500;
+
+  line-height: 1;
+
+  letter-spacing:
+    -0.025em;
+
+}
+
+
+.initiative-section-heading h2 em {
+
+  color:
+    var(--bwa-orange);
+
+  font-weight: 400;
+
+}
+
+
+.initiative-section-heading > p {
+
+  max-width: 500px;
+
+  margin: 0;
+
+  color:
+    var(--bwa-muted);
+
+  font-size: 15px;
+
+  line-height: 1.8;
+
+}
+
+
+/* ============================================================
+   07. INITIATIVE GRID
+   ============================================================ */
+
+.initiative-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 20px;
+
+}
+
+
+/* ============================================================
+   08. INITIATIVE CARD
+   ============================================================ */
+
+.initiative-item {
+
+  position: relative;
+
+  display: block;
+
+  overflow: hidden;
+
+  background:
+    var(--bwa-white);
+
+  border:
+    1px solid var(--bwa-border);
+
+  color:
+    inherit;
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+
+}
+
+
+/* ------------------------------------------------------------
+   Featured card
+   ------------------------------------------------------------ */
+
+.initiative-item-large {
+
+  grid-column:
+    1 / -1;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(0, 0.85fr);
+
+}
+
+
+.initiative-item:hover {
+
+  color:
+    inherit;
+
+  transform:
+    translateY(-7px);
+
+  box-shadow:
+    var(--shadow-medium);
+
+}
+
+
+/* ============================================================
+   09. INITIATIVE IMAGE
+   ============================================================ */
+
+.initiative-item-image {
+
+  position: relative;
+
+  height: 420px;
+
+  overflow: hidden;
+
+}
+
+
+.initiative-item-large
+.initiative-item-image {
+
+  height: 540px;
+
+}
+
+
+.initiative-item-image img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit:
+    cover;
+
+  transition:
+    transform 0.8s ease;
+
+}
+
+
+.initiative-item:hover
+.initiative-item-image img {
+
+  transform:
+    scale(1.055);
+
+}
+
+
+/* ============================================================
+   10. IMAGE OVERLAY
+   ============================================================ */
+
+.initiative-item-overlay {
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      to top,
+
+      rgba(16,41,30,0.88),
+
+      rgba(16,41,30,0.20) 62%,
+
+      transparent
+    );
+
+}
+
+
+/* ============================================================
+   11. IMAGE NUMBER
+   ============================================================ */
+
+.initiative-item-number {
+
+  position: absolute;
+
+  top: 24px;
+
+  left: 25px;
+
+  color:
+    rgba(255,255,255,0.82);
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
+
+}
+
+
+/* ============================================================
+   12. IMAGE LABEL
+   ============================================================ */
+
+.initiative-item-label {
+
+  position: absolute;
+
+  top: 20px;
+
+  right: 20px;
+
+  padding:
+    8px 11px;
+
+  background:
+    var(--bwa-orange);
+
+  color:
+    var(--bwa-white);
+
+  font-size: 8px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.13em;
+
+  text-transform: uppercase;
+
+}
+
+
+/* ============================================================
+   13. CARD ARROW
+   ============================================================ */
+
+.initiative-item-arrow {
+
+  position: absolute;
+
+  right: 25px;
+
+  bottom: 23px;
+
+  width: 50px;
+
+  height: 50px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border:
+    1px solid
+    rgba(255,255,255,0.38);
+
+  border-radius:
+    50%;
+
+  color:
+    var(--bwa-white);
+
+  font-size: 21px;
+
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+
+}
+
+
+.initiative-item:hover
+.initiative-item-arrow {
+
+  background:
+    var(--bwa-orange);
+
+  border-color:
+    var(--bwa-orange);
+
+  transform:
+    translateX(5px);
+
+}
+
+
+/* ============================================================
+   14. CARD CONTENT
+   ============================================================ */
+
+.initiative-item-content {
+
+  padding:
+    30px 32px 34px;
+
+}
+
+
+.initiative-item-large
+.initiative-item-content {
+
+  display: flex;
+
+  flex-direction:
+    column;
+
+  justify-content:
+    center;
+
+  padding:
+    55px 60px;
+
+}
+
+
+/* ------------------------------------------------------------
+   Category
+   ------------------------------------------------------------ */
+
+.initiative-category {
+
+  display: block;
+
+  margin-bottom: 13px;
+
+  color:
+    var(--bwa-orange);
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.13em;
+
+  line-height: 1.4;
+
+  text-transform: uppercase;
+
+}
+
+
+/* ------------------------------------------------------------
+   Card title
+   ------------------------------------------------------------ */
+
+.initiative-item-content h3 {
+
+  margin:
+    0 0 15px;
+
+  color:
+    var(--bwa-green);
+
+  font-family:
+    var(--heading-font);
+
+  font-size: 42px;
+
+  font-weight: 500;
+
+  line-height: 1.02;
+
+  letter-spacing:
+    -0.02em;
+
+}
+
+
+.initiative-item-large
+.initiative-item-content h3 {
+
+  max-width:
+    500px;
+
+  font-size:
+    clamp(3.2rem, 5vw, 5rem);
+
+}
+
+
+.initiative-item-content h3 em {
+
+  display:
+    block;
+
+  color:
+    var(--bwa-orange);
+
+  font-weight:
+    400;
+
+}
+
+
+/* ------------------------------------------------------------
+   Card description
+   ------------------------------------------------------------ */
+
+.initiative-item-content p {
+
+  max-width:
+    700px;
+
+  margin:
+    0 0 25px;
+
+  color:
+    var(--bwa-muted);
+
+  font-size: 14px;
+
+  line-height: 1.75;
+
+}
+
+
+/* ------------------------------------------------------------
+   Card link
+   ------------------------------------------------------------ */
+
+.initiative-item-link {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding-top:
+    17px;
+
+  border-top:
+    1px solid var(--bwa-border);
+
+  color:
+    var(--bwa-green);
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+
+}
+
+
+.initiative-item-link span {
+
+  color:
+    var(--bwa-orange);
+
+  font-size: 18px;
+
+  transition:
+    transform var(--transition-fast);
+
+}
+
+
+.initiative-item:hover
+.initiative-item-link span {
+
+  transform:
+    translateX(5px);
+
+}
+
+
+/* ============================================================
+   15. FEATURED INITIATIVE SECTION
+   ============================================================ */
+
+.initiative-feature-section {
+
+  padding:
+    var(--section-space) 0;
+
+  background:
+    var(--bwa-white);
+
+}
+
+
+.initiative-feature {
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.05fr)
+    minmax(0, 0.95fr);
+
+  min-height:
+    570px;
+
+  overflow:
+    hidden;
+
+  background:
+    var(--bwa-green);
+
+}
+
+
+/* ============================================================
+   16. FEATURE IMAGE
+   ============================================================ */
+
+.initiative-feature-image {
+
+  position:
+    relative;
+
+  min-height:
+    570px;
+
+  background:
+
+    linear-gradient(
+      rgba(16,41,30,0.12),
+      rgba(16,41,30,0.25)
+    ),
+
+    url("../images/banner-large-image2.jpg")
+    center / cover no-repeat;
+
+  transition:
+    transform 0.7s ease;
+
+}
+
+
+.initiative-feature:hover
+.initiative-feature-image {
+
+  transform:
+    scale(1.015);
+
+}
+
+
+/* ============================================================
+   17. FEATURE IMAGE LABEL
+   ============================================================ */
+
+.initiative-image-label {
+
+  position:
+    absolute;
+
+  top:
+    28px;
+
+  left:
+    28px;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    10px;
+
+}
+
+
+.initiative-image-label span {
+
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  min-height:
+    30px;
+
+  padding:
+    0 12px;
+
+  border:
+    1px solid
+    rgba(255,255,255,0.25);
+
+  background:
+    rgba(16,41,30,0.68);
+
+  color:
+    var(--bwa-white);
+
+  font-size:
+    9px;
+
+  font-weight:
+    700;
+
+  letter-spacing:
+    0.14em;
+
+  text-transform:
+    uppercase;
+
+  backdrop-filter:
+    blur(5px);
+
+}
+
+
+/* ============================================================
+   18. FEATURE CONTENT
+   ============================================================ */
+
+.initiative-feature-content {
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  justify-content:
+    center;
+
+  padding:
+    65px 70px;
+
+}
+
+
+.initiative-feature-content .eyebrow {
+
+  margin-bottom:
+    18px;
+
+  color:
+    var(--bwa-orange-light);
+
+  font-size:
+    11px;
+
+  font-weight:
+    700;
+
+  letter-spacing:
+    0.18em;
+
+  text-transform:
+    uppercase;
+
+}
+
+
+/* ------------------------------------------------------------
+   Feature title
+   ------------------------------------------------------------ */
+
+.initiative-feature-content h3 {
+
+  max-width:
+    520px;
+
+  margin:
+    0 0 14px;
+
+  color:
+    var(--bwa-white);
+
+  font-family:
+    var(--heading-font);
+
+  font-size:
+    clamp(3rem, 5vw, 5rem);
+
+  font-weight:
+    500;
+
+  line-height:
+    0.98;
+
+  letter-spacing:
+    -0.025em;
+
+}
+
+
+.initiative-feature-content h3 em {
+
+  display:
+    block;
+
+  color:
+    var(--bwa-orange-light);
+
+  font-weight:
+    400;
+
+}
+
+
+/* ------------------------------------------------------------
+   Feature tagline
+   ------------------------------------------------------------ */
+
+.initiative-tagline {
+
+  margin:
+    0 0 25px;
+
+  color:
+    var(--bwa-orange-light);
+
+  font-size:
+    11px;
+
+  font-weight:
+    700;
+
+  letter-spacing:
+    0.15em;
+
+  text-transform:
+    uppercase;
+
+}
+
+
+/* ------------------------------------------------------------
+   Feature description
+   ------------------------------------------------------------ */
+
+.initiative-description {
+
+  max-width:
+    510px;
+
+  margin:
+    0 0 35px;
+
+  color:
+    rgba(255,255,255,0.70);
+
+  font-size:
+    14px;
+
+  line-height:
+    1.8;
+
+}
+
+
+/* ============================================================
+   19. FEATURE META
+   ============================================================ */
+
+.initiative-meta {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    25px;
+
+  max-width:
+    520px;
+
+  margin-bottom:
+    35px;
+
+}
+
+
+.initiative-meta > div {
+
+  padding-top:
+    15px;
+
+  border-top:
+    1px solid
+    rgba(255,255,255,0.16);
+
+}
+
+
+.initiative-meta span {
+
+  display:
+    block;
+
+  margin-bottom:
+    7px;
+
+  color:
+    rgba(255,255,255,0.42);
+
+  font-size:
+    8px;
+
+  font-weight:
+    700;
+
+  letter-spacing:
+    0.14em;
+
+  text-transform:
+    uppercase;
+
+}
+
+
+.initiative-meta strong {
+
+  color:
+    var(--bwa-white);
+
+  font-size:
+    12px;
+
+  font-weight:
+    600;
+
+}
+
+
+/* ============================================================
+   20. FEATURE ACTIONS
+   ============================================================ */
+
+.initiative-actions {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  flex-wrap:
+    wrap;
+
+  gap:
+    25px;
+
+}
+
+
+.initiative-actions .btn {
+
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  gap:
+    10px;
+
+}
+
+
+.initiative-actions .btn span {
+
+  font-size:
+    16px;
+
+  transition:
+    transform var(--transition-fast);
+
+}
+
+
+.initiative-actions .btn:hover span {
+
+  transform:
+    translateX(4px);
+
+}
+
+
+/* ============================================================
+   21. APPROACH / IMPACT
+   ============================================================ */
+
+.impact-section {
+
+  padding:
+    var(--section-space) 0;
+
+  background:
+    var(--bwa-white);
+
+}
+
+
+.approach-list {
+
+  border-top:
+    1px solid
+    var(--bwa-border);
+
+}
+
+
+.approach-item {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    90px 1fr;
+
+  align-items:
+    center;
+
+  gap:
+    30px;
+
+  min-height:
+    130px;
+
+  padding:
+    25px 0;
+
+  border-bottom:
+    1px solid
+    var(--bwa-border);
+
+  transition:
+    padding var(--transition),
+    background var(--transition);
+
+}
+
+
+.approach-item:hover {
+
+  padding-left:
+    15px;
+
+  background:
+    rgba(24,60,43,0.025);
+
+}
+
+
+.approach-item > span {
+
+  color:
+    var(--bwa-orange);
+
+  font-family:
+    var(--heading-font);
+
+  font-size:
+    30px;
+
+}
+
+
+.approach-item h3 {
+
+  margin:
+    0 0 6px;
+
+  color:
+    var(--bwa-green);
+
+  font-family:
+    var(--heading-font);
+
+  font-size:
+    28px;
+
+  font-weight:
+    500;
+
+}
+
+
+.approach-item p {
+
+  margin:
+    0;
+
+  color:
+    var(--bwa-muted);
+
+  font-size:
+    13px;
+
+  line-height:
+    1.7;
+
+}
+
+
+/* ============================================================
+   22. CTA
+   ============================================================ */
+
+.initiative-cta {
+
+  padding:
+    90px 0;
+
+  background:
+    var(--bwa-green-dark);
+
+}
+
+
+.initiative-cta-inner {
+
+  position:
+    relative;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    60px;
+
+  padding:
+    65px;
+
+  border:
+    1px solid
+    rgba(255,255,255,0.10);
+
+  border-left:
+    4px solid
+    var(--bwa-orange);
+
+  background:
+    rgba(255,255,255,0.035);
+
+  overflow:
+    hidden;
+
+}
+
+
+.initiative-cta-inner::after {
+
+  content:
+    "B";
+
+  position:
+    absolute;
+
+  right:
+    -20px;
+
+  bottom:
+    -125px;
+
+  color:
+    rgba(255,255,255,0.025);
+
+  font-family:
+    var(--heading-font);
+
+  font-size:
+    350px;
+
+  line-height:
+    1;
+
+  pointer-events:
+    none;
+
+}
+
+
+.initiative-cta-inner > div {
+
+  position:
+    relative;
+
+  z-index:
+    2;
+
+}
+
+
+.initiative-cta-inner .eyebrow {
+
+  margin-bottom:
+    15px;
+
+  color:
+    var(--bwa-orange-light);
+
+  font-size:
+    10px;
+
+  font-weight:
+    700;
+
+  letter-spacing:
+    0.18em;
+
+  text-transform:
+    uppercase;
+
+}
+
+
+.initiative-cta-inner h2 {
+
+  max-width:
+    750px;
+
+  margin:
+    0 0 15px;
+
+  color:
+    var(--bwa-white);
+
+  font-family:
+    var(--heading-font);
+
+  font-size:
+    clamp(2.8rem, 5vw, 4.8rem);
+
+  font-weight:
+    500;
+
+  line-height:
+    1;
+
+}
+
+
+.initiative-cta-inner h2 em {
+
+  color:
+    var(--bwa-orange-light);
+
+  font-weight:
+    400;
+
+}
+
+
+.initiative-cta-inner p {
+
+  margin:
+    0;
+
+  color:
+    rgba(255,255,255,0.60);
+
+  font-size:
+    14px;
+
+}
+
+
+.initiative-cta-inner .btn {
+
+  position:
+    relative;
+
+  z-index:
+    2;
+
+  flex-shrink:
+    0;
+
+}
+
+
+/* ============================================================
+   23. REVEAL ANIMATION
+   IMPORTANT:
+   script.js uses .is-visible
+   NOT .visible
+   ============================================================ */
+
+.initiatives-page .reveal {
+
+  opacity:
+    0;
+
+  transform:
+    translateY(25px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+
+}
+
+
+.initiatives-page .reveal.is-visible {
+
+  opacity:
+    1;
+
+  transform:
+    translateY(0);
+
+}
+
+
+/* ============================================================
+   24. STAGGERED REVEAL
+   ============================================================ */
+
+.initiative-grid
+.initiative-item:nth-child(1) {
+
+  transition-delay:
+    0.05s;
+
+}
+
+
+.initiative-grid
+.initiative-item:nth-child(2) {
+
+  transition-delay:
+    0.12s;
+
+}
+
+
+.initiative-grid
+.initiative-item:nth-child(3) {
+
+  transition-delay:
+    0.19s;
+
+}
+
+
+.approach-item:nth-child(1) {
+
+  transition-delay:
+    0.05s;
+
+}
+
+
+.approach-item:nth-child(2) {
+
+  transition-delay:
+    0.10s;
+
+}
+
+
+.approach-item:nth-child(3) {
+
+  transition-delay:
+    0.15s;
+
+}
+
+
+.approach-item:nth-child(4) {
+
+  transition-delay:
+    0.20s;
+
+}
+
+
+/* ============================================================
+   25. GENERAL IMAGE BEHAVIOUR
+   ============================================================ */
+
+.initiatives-page img {
+
+  backface-visibility:
+    hidden;
+
+}
+
+
+/* ============================================================
+   26. TABLET
+   ============================================================ */
+
+@media (max-width: 1199px) {
+
+  .initiative-section-heading {
+
+    gap:
+      45px;
+
+  }
+
+
+  .initiative-item-content h3 {
+
+    font-size:
+      37px;
+
+  }
+
+
+  .initiative-item-large
+  .initiative-item-content {
+
+    padding:
+      45px;
+
+  }
+
+
+  .initiative-feature-content {
+
+    padding:
+      55px;
+
+  }
+
+}
+
+
+/* ============================================================
+   27. TABLET / SMALL LAPTOP
+   ============================================================ */
+
+@media (max-width: 991px) {
+
+
+  /* ----------------------------------------------------------
+     Hero
+     ---------------------------------------------------------- */
+
+  .initiatives-hero .display-title {
+
+    max-width:
+      800px;
+
+  }
+
+
+  .initiatives-hero .hero-copy {
+
+    max-width:
+      580px;
+
+  }
+
+
+  /* ----------------------------------------------------------
+     Intro
+     ---------------------------------------------------------- */
+
+  .initiative-intro-grid {
+
+    grid-template-columns:
+      1fr 2fr;
+
+  }
+
+
+  .initiative-intro-note {
+
+    display:
+      none;
+
+  }
+
+
+  .initiative-intro-copy {
+
+    padding-right:
+      0;
+
+  }
+
+
+  /* ----------------------------------------------------------
+     Section heading
+     ---------------------------------------------------------- */
+
+  .initiative-section-heading {
+
+    grid-template-columns:
+      1fr;
+
+    gap:
+      25px;
+
+    margin-bottom:
+      45px;
+
+  }
+
+
+  .initiative-section-heading > p {
+
+    max-width:
+      650px;
+
+  }
+
+
+  /* ----------------------------------------------------------
+     Initiative grid
+     ---------------------------------------------------------- */
+
+  .initiative-grid {
+
+    grid-template-columns:
+      1fr;
+
+  }
+
+
+  .initiative-item-large {
+
+    grid-column:
+      auto;
+
+    display:
+      block;
+
+  }
+
+
+  .initiative-item-large
+  .initiative-item-image {
+
+    height:
+      430px;
+
+  }
+
+
+  /* ----------------------------------------------------------
+     Featured initiative
+     ---------------------------------------------------------- */
+
+  .initiative-feature {
+
+    grid-template-columns:
+      1fr;
+
+  }
+
+
+  .initiative-feature-image {
+
+    min-height:
+      480px;
+
+  }
+
+
+  .initiative-feature-content {
+
+    padding:
+      65px 55px;
+
+  }
+
+
+  /* ----------------------------------------------------------
+     CTA
+     ---------------------------------------------------------- */
+
+  .initiative-cta-inner {
+
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+
+    padding:
+      55px 45px;
+
+  }
+
+}
+
+
+/* ============================================================
+   28. MOBILE
+   ============================================================ */
+
+@media (max-width: 767px) {
+
+
+  /* ----------------------------------------------------------
+     Hero
+     ---------------------------------------------------------- */
+
+  .initiatives-hero {
+
+    min-height:
+      100svh;
+
+  }
+
+
+  .initiatives-hero .hero-overlay {
+
+    background:
+      linear-gradient(
+        90deg,
+
+        rgba(16,41,30,0.94),
+
+        rgba(16,41,30,0.56)
+      );
+
+  }
+
+
+  .initiatives-hero .display-title {
+
+    font-size:
+      clamp(3.1rem, 13vw, 5rem);
+
+    line-height:
+      0.98;
+
+  }
+
+
+  .initiatives-hero .hero-copy {
+
+    max-width:
+      100%;
+
+    font-size:
+      15px;
+
+    line-height:
+      1.7;
+
+  }
+
+
+  .initiatives-hero .hero-actions {
+
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+
+    gap:
+      20px;
+
+  }
+
+
+  .initiatives-hero .hero-scroll {
+
+    right:
+      18px;
+
+    bottom:
+      22px;
+
+  }
+
+
+  /* ----------------------------------------------------------
+     Intro
+     ---------------------------------------------------------- */
+
+  .initiative-intro-grid {
+
+    grid-template-columns:
+      1fr;
+
+    min-height:
+      auto;
+
+    gap:
+      22px;
+
+    padding:
+      30px 0;
+
+  }
+
+
+  .initiative-intro-number {
+
+    padding:
+      0;
+
+    border:
+      0;
+
+  }
+
+
+  .initiative-intro-copy {
+
+    padding:
+      0;
+
+  }
+
+
+  .initiative-intro-copy p {
+
+    font-size:
+      20px;
+
+  }
+
+
+  /* ----------------------------------------------------------
+     Main section
+     ---------------------------------------------------------- */
+
+  .initiative-grid-section {
+
+    padding:
+      75px 0;
+
+  }
+
+
+  .initiative-section-heading h2 {
+
+    font-size:
+      clamp(2.8rem, 11vw, 4rem);
+
+  }
+
+
+  /* ----------------------------------------------------------
+     Initiative cards
+     ---------------------------------------------------------- */
+
+  .initiative-item-image {
+
+    height:
+      320px;
+
+  }
+
+
+  .initiative-item-large
+  .initiative-item-image {
+
+    height:
+      340px;
+
+  }
+
+
+  .initiative-item-content {
+
+    padding:
+      25px;
+
+  }
+
+
+  .initiative-item-large
+  .initiative-item-content {
+
+    padding:
+      30px 25px 35px;
+
+  }
+
+
+  .initiative-item-content h3 {
+
+    font-size:
+      32px;
+
+  }
+
+
+  .initiative-item-large
+  .initiative-item-content h3 {
+
+    font-size:
+      3rem;
+
+  }
+
+
+  .initiative-item-content p {
+
+    font-size:
+      13px;
+
+  }
+
+
+  /* ----------------------------------------------------------
+     Featured initiative
+     ---------------------------------------------------------- */
+
+  .initiative-feature-image {
+
+    min-height:
+      340px;
+
+  }
+
+
+  .initiative-feature-content {
+
+    padding:
+      45px 25px;
+
+  }
+
+
+  .initiative-feature-content h3 {
+
+    font-size:
+      3.3rem;
+
+  }
+
+
+  .initiative-meta {
+
+    grid-template-columns:
+      1fr;
+
+    gap:
+      18px;
+
+  }
+
+
+  .initiative-actions {
+
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+
+    gap:
+      18px;
+
+  }
+
+
+  /* ----------------------------------------------------------
+     Approach
+     ---------------------------------------------------------- */
+
+  .impact-section {
+
+    padding:
+      75px 0;
+
+  }
+
+
+  .approach-item {
+
+    grid-template-columns:
+      55px 1fr;
+
+    gap:
+      20px;
+
+    min-height:
+      105px;
+
+  }
+
+
+  .approach-item > span {
+
+    font-size:
+      24px;
+
+  }
+
+
+  .approach-item h3 {
+
+    font-size:
+      24px;
+
+  }
+
+
+  /* ----------------------------------------------------------
+     CTA
+     ---------------------------------------------------------- */
+
+  .initiative-cta {
+
+    padding:
+      60px 0;
+
+  }
+
+
+  .initiative-cta-inner {
+
+    padding:
+      40px 25px;
+
+  }
+
+
+  .initiative-cta-inner h2 {
+
+    font-size:
+      2.8rem;
+
+  }
+
+
+  .initiative-cta-inner::after {
+
+    font-size:
+      240px;
+
+  }
+
+}
+
+
+/* ============================================================
+   29. SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+
+  .initiatives-hero .display-title {
+
+    font-size:
+      3rem;
+
+  }
+
+
+  .initiatives-hero .hero-copy {
+
+    font-size:
+      14px;
+
+  }
+
+
+  .initiative-intro-copy p {
+
+    font-size:
+      19px;
+
+  }
+
+
+  .initiative-item-image {
+
+    height:
+      280px;
+
+  }
+
+
+  .initiative-item-large
+  .initiative-item-image {
+
+    height:
+      300px;
+
+  }
+
+
+  .initiative-item-content h3 {
+
+    font-size:
+      29px;
+
+  }
+
+
+  .initiative-item-large
+  .initiative-item-content h3 {
+
+    font-size:
+      2.7rem;
+
+  }
+
+
+  .initiative-item-arrow {
+
+    width:
+      42px;
+
+    height:
+      42px;
+
+    right:
+      18px;
+
+    bottom:
+      18px;
+
+  }
+
+
+  .initiative-feature-image {
+
+    min-height:
+      280px;
+
+  }
+
+
+  .initiative-image-label {
+
+    top:
+      18px;
+
+    left:
+      18px;
+
+  }
+
+
+  .initiative-image-label span {
+
+    min-height:
+      27px;
+
+    padding:
+      0 9px;
+
+    font-size:
+      8px;
+
+  }
+
+
+  .initiative-feature-content {
+
+    padding:
+      38px 22px;
+
+  }
+
+
+  .initiative-feature-content h3 {
+
+    font-size:
+      2.8rem;
+
+  }
+
+
+  .initiative-description {
+
+    font-size:
+      13px;
+
+  }
+
+
+  .initiative-meta {
+
+    margin-bottom:
+      28px;
+
+  }
+
+
+  .initiative-meta strong {
+
+    font-size:
+      11px;
+
+  }
+
+
+  .approach-item {
+
+    grid-template-columns:
+      45px 1fr;
+
+  }
+
+
+  .approach-item h3 {
+
+    font-size:
+      22px;
+
+  }
+
+
+  .approach-item p {
+
+    font-size:
+      12px;
+
+  }
+
+
+  .initiative-cta-inner {
+
+    padding:
+      32px 22px;
+
+  }
+
+
+  .initiative-cta-inner h2 {
+
+    font-size:
+      2.55rem;
+
+  }
+
+}
+
+
+/* ============================================================
+   30. ACCESSIBILITY
+   ============================================================ */
+
+.initiatives-page a:focus-visible,
+.initiatives-page button:focus-visible {
+
+  outline:
+    2px solid
+    var(--bwa-orange);
+
+  outline-offset:
+    4px;
+
+}
+
+
+/* ============================================================
+   31. REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .initiatives-page *,
+  .initiatives-page *::before,
+  .initiatives-page *::after {
+
+    animation-duration:
+      0.01ms !important;
+
+    animation-iteration-count:
+      1 !important;
+
+    scroll-behavior:
+      auto !important;
+
+    transition-duration:
+      0.01ms !important;
+
+  }
+
+}
