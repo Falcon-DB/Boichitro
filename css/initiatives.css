@@ -1,21 +1,33 @@
 /* ============================================================
    BOICHITRO WELFARE ASSOCIATION
-   INITIATIVES PAGE
+   INITIATIVES PAGE — FINAL EDITION 2026
+
+   Custom Website Development: FrostyFalcon
+   Developer Profile:
+   https://www.linkedin.com/in/gourab-karmakar-629895323/
+
+   File: css/initiatives.css
+
+   01. Nrisingha World Peace Message Yajna
+   02. Janashakti Expo 2026
+   03. Green Roots
+   Featured Initiative: Bengal 2047
+
+   Navigation and footer inherit the main style.css.
    ============================================================ */
 
 
 /* ============================================================
-   01. DESIGN VARIABLES
+   01. DESIGN SYSTEM
    ============================================================ */
 
-:root {
-
+.initiatives-page {
   --bwa-green: #183c2b;
   --bwa-green-dark: #10291e;
   --bwa-green-light: #315b46;
 
   --bwa-orange: #e67e22;
-  --bwa-orange-dark: #c9630d;
+  --bwa-orange-dark: #ad4d08;
   --bwa-orange-light: #f3a15b;
 
   --bwa-cream: #f8f7f2;
@@ -23,39 +35,31 @@
   --bwa-black: #111111;
 
   --bwa-text: #626762;
-  --bwa-muted: #858985;
-
+  --bwa-muted: #646d66;
   --bwa-border: rgba(24, 60, 43, 0.12);
 
-  --heading-font:
-    "Playfair Display",
-    Georgia,
-    serif;
-
-  --body-font:
-    "DM Sans",
-    Arial,
-    sans-serif;
+  --heading-font: "Playfair Display", Georgia, serif;
+  --body-font: "DM Sans", Arial, sans-serif;
 
   --initiative-width: 1240px;
-
   --section-space: 115px;
+
+  --card-padding: 32px;
+  --card-image-height: 420px;
+  --event-row-height: 105px;
+  --card-gap: 24px;
 
   --transition-fast: 0.25s ease;
   --transition: 0.4s ease;
   --transition-slow: 0.7s ease;
 
-  --shadow-soft:
-    0 15px 45px rgba(24, 60, 43, 0.08);
-
-  --shadow-medium:
-    0 25px 60px rgba(24, 60, 43, 0.14);
-
+  --shadow-soft: 0 15px 45px rgba(24, 60, 43, 0.08);
+  --shadow-medium: 0 25px 60px rgba(24, 60, 43, 0.14);
 }
 
 
 /* ============================================================
-   02. PAGE BASE
+   02. PAGE FOUNDATION
    ============================================================ */
 
 .initiatives-page {
@@ -64,24 +68,21 @@
   font-family: var(--body-font);
 }
 
-
 .initiatives-page *,
 .initiatives-page *::before,
 .initiatives-page *::after {
   box-sizing: border-box;
 }
 
-
 .initiatives-page img {
   display: block;
   max-width: 100%;
+  backface-visibility: hidden;
 }
-
 
 .initiatives-page a {
   text-decoration: none;
 }
-
 
 .initiatives-page h1,
 .initiatives-page h2,
@@ -91,33 +92,21 @@
   font-weight: 500;
 }
 
-
 .initiatives-page section {
   position: relative;
 }
 
+.initiatives-page main {
+  min-width: 0;
+}
 
-/* ============================================================
-   IMPORTANT
-   ============================================================
-
-   NAVBAR AND FOOTER ARE INTENTIONALLY NOT STYLED HERE.
-
-   They are inherited from:
-       style.css
-
-   This keeps:
-       index.html
-       initiatives.html
-
-   visually consistent.
-
-   DO NOT add .site-nav or .site-footer overrides here.
-   ============================================================ */
+.initiatives-page p {
+  overflow-wrap: break-word;
+}
 
 
 /* ============================================================
-   03. BUTTON / LINK HELPERS
+   03. BUTTONS AND TEXT LINKS
    ============================================================ */
 
 .initiatives-page .text-link {
@@ -128,522 +117,381 @@
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
-
   text-transform: uppercase;
 }
 
-
 .initiatives-page .text-link span {
   display: inline-block;
+  flex-shrink: 0;
 
-  transition:
-    transform var(--transition-fast);
+  transition: transform var(--transition-fast);
 }
-
 
 .initiatives-page .text-link:hover span {
   transform: translateX(5px);
 }
 
-
 .initiatives-page .text-link.light {
   color: var(--bwa-white);
 }
-
 
 .initiatives-page .text-link.dark-link {
   color: var(--bwa-green);
 }
 
+.initiatives-page .text-link.light:hover {
+  color: var(--bwa-orange-light);
+}
+
+.initiatives-page .text-link.dark-link:hover {
+  color: var(--bwa-orange-dark);
+}
+
+.initiatives-page .btn-bwa {
+  background-color: var(--bwa-orange-dark);
+  border-color: var(--bwa-orange-dark);
+  color: var(--bwa-white);
+}
+
+.initiatives-page .btn-bwa:hover {
+  background-color: var(--bwa-green);
+  border-color: var(--bwa-green);
+  color: var(--bwa-white);
+}
+
 
 /* ============================================================
-   04. HERO
-   SAME VISUAL SYSTEM AS INDEX
+   04. INITIATIVES HERO
    ============================================================ */
 
 .initiatives-hero {
-
   position: relative;
 
   min-height: 100vh;
   min-height: 100svh;
 
   overflow: hidden;
+  isolation: isolate;
 
-  background:
-    var(--bwa-green);
-
+  background: var(--bwa-green);
 }
 
 
-/* ------------------------------------------------------------
-   Hero background
-   ------------------------------------------------------------ */
+/* Hero background */
 
 .initiatives-hero .hero-bg {
-
   position: absolute;
-
   inset: 0;
 
-  background-position:
-    center;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 
-  background-repeat:
-    no-repeat;
-
-  background-size:
-    cover;
-
+  pointer-events: none;
 }
-
 
 .initiatives-hero-bg {
-
-  background-image:
-    url("../images/banner-large-image2.jpg");
-
+  background-image: url("../images/banner-image.jpg");
 }
 
 
-/* ------------------------------------------------------------
-   Hero overlay
-   ------------------------------------------------------------ */
+/* Hero overlay */
 
 .initiatives-hero .hero-overlay {
-
   position: absolute;
-
   inset: 0;
 
-  background:
-    linear-gradient(
-      90deg,
+  background: linear-gradient(
+    90deg,
+    rgba(16, 41, 30, 0.93) 0%,
+    rgba(16, 41, 30, 0.72) 42%,
+    rgba(16, 41, 30, 0.36) 72%,
+    rgba(16, 41, 30, 0.12) 100%
+  );
 
-      rgba(16, 41, 30, 0.93) 0%,
-
-      rgba(16, 41, 30, 0.72) 42%,
-
-      rgba(16, 41, 30, 0.36) 72%,
-
-      rgba(16, 41, 30, 0.12) 100%
-    );
-
+  pointer-events: none;
 }
 
 
-/* ------------------------------------------------------------
-   Hero content
-   ------------------------------------------------------------ */
+/* Hero content */
 
 .initiatives-hero .hero-content {
-
   position: relative;
-
   z-index: 2;
+}
 
+.initiatives-hero .hero-content > .row {
+  min-height: 100vh;
+  min-height: 100svh !important;
+
+  padding-top: 130px;
 }
 
 
-/* ------------------------------------------------------------
-   Hero eyebrow
-   ------------------------------------------------------------ */
+/* Hero eyebrow */
 
 .initiatives-hero .eyebrow {
-
   display: inline-block;
 
   margin-bottom: 17px;
 
-  color:
-    var(--bwa-orange-light);
+  color: var(--bwa-orange-light);
 
   font-size: 11px;
-
   font-weight: 700;
-
   letter-spacing: 0.20em;
-
   line-height: 1.4;
-
   text-transform: uppercase;
-
 }
 
 
-/* ------------------------------------------------------------
-   Hero title
-   ------------------------------------------------------------ */
+/* Hero title */
 
 .initiatives-hero .display-title {
-
   max-width: 950px;
 
   margin-bottom: 27px;
 
-  color:
-    var(--bwa-white);
+  color: var(--bwa-white);
 
-  font-family:
-    var(--heading-font);
-
-  font-size:
-    clamp(3.5rem, 7.5vw, 7.5rem);
-
+  font-family: var(--heading-font);
+  font-size: clamp(3.5rem, 7.5vw, 7.5rem);
   font-weight: 500;
-
   line-height: 0.98;
-
   letter-spacing: -0.035em;
 
+  overflow-wrap: break-word;
 }
-
 
 .initiatives-hero .display-title em {
+  color: var(--bwa-orange-light);
 
-  color:
-    var(--bwa-orange-light);
-
-  font-style:
-    italic;
-
-  font-weight:
-    400;
-
+  font-style: italic;
+  font-weight: 400;
 }
 
 
-/* ------------------------------------------------------------
-   Hero description
-   ------------------------------------------------------------ */
+/* Hero description */
 
 .initiatives-hero .hero-copy {
-
   max-width: 650px;
 
   margin-bottom: 35px;
 
-  color:
-    rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.88);
 
   font-size: 17px;
-
   line-height: 1.75;
-
 }
 
 
-/* ------------------------------------------------------------
-   Hero actions
-   ------------------------------------------------------------ */
+/* Hero actions */
 
 .initiatives-hero .hero-actions {
-
   display: flex;
-
   align-items: center;
-
   flex-wrap: wrap;
 
   gap: 28px;
-
 }
 
 
-/* ------------------------------------------------------------
-   Hero scroll
-   ------------------------------------------------------------ */
+/* Hero scroll indicator */
 
 .initiatives-hero .hero-scroll {
-
   position: absolute;
 
   right: 35px;
-
   bottom: 35px;
 
   z-index: 3;
 
   display: flex;
-
   align-items: center;
 
   gap: 12px;
 
-  color:
-    rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.75);
 
   font-size: 9px;
-
   font-weight: 700;
-
   letter-spacing: 0.20em;
 
-  writing-mode:
-    vertical-rl;
+  writing-mode: vertical-rl;
 
+  pointer-events: none;
 }
 
-
 .initiatives-hero .hero-scroll span {
-
   width: 1px;
-
   height: 55px;
 
-  background:
-    var(--bwa-orange);
-
+  background: var(--bwa-orange);
 }
 
 
 /* ============================================================
-   05. INTRO STRIP
+   05. INTRODUCTION STRIP
    ============================================================ */
 
 .initiative-intro-strip {
-
-  background:
-    var(--bwa-green);
-
-  color:
-    var(--bwa-white);
-
+  background: var(--bwa-green);
+  color: var(--bwa-white);
 }
 
-
 .initiative-intro-grid {
-
   display: grid;
 
   grid-template-columns:
-    1fr 2fr 1fr;
+    minmax(0, 1fr)
+    minmax(0, 2fr)
+    minmax(0, 1fr);
 
   align-items: center;
 
   min-height: 155px;
-
 }
 
 
-/* ------------------------------------------------------------
-   Intro number
-   ------------------------------------------------------------ */
+/* Introduction number */
 
 .initiative-intro-number {
-
   display: flex;
-
   flex-direction: column;
 
   gap: 8px;
 
   padding-right: 35px;
 
-  border-right:
-    1px solid
-    rgba(255,255,255,0.12);
-
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
 }
-
 
 .initiative-intro-number span {
-
-  color:
-    var(--bwa-orange-light);
+  color: var(--bwa-orange-light);
 
   font-size: 11px;
-
   font-weight: 700;
-
   letter-spacing: 0.15em;
-
 }
-
 
 .initiative-intro-number strong {
+  color: rgba(255, 255, 255, 0.75);
 
-  color:
-    rgba(255,255,255,0.65);
-
-  font-size: 9px;
-
+  font-size: 10px;
   font-weight: 700;
-
   letter-spacing: 0.12em;
-
   text-transform: uppercase;
-
 }
 
 
-/* ------------------------------------------------------------
-   Intro copy
-   ------------------------------------------------------------ */
+/* Introduction description */
 
 .initiative-intro-copy {
-
-  padding:
-    0 55px;
-
+  padding: 0 55px;
 }
 
-
 .initiative-intro-copy p {
-
   max-width: 680px;
 
   margin: 0;
 
-  color:
-    rgba(255,255,255,0.82);
+  color: rgba(255, 255, 255, 0.86);
 
-  font-family:
-    var(--heading-font);
-
+  font-family: var(--heading-font);
   font-size: 24px;
-
   line-height: 1.4;
-
 }
 
 
-/* ------------------------------------------------------------
-   Intro labels
-   ------------------------------------------------------------ */
+/* Introduction labels */
 
 .initiative-intro-note {
-
   display: flex;
-
   flex-direction: column;
 
-  gap: 7px;
+  gap: 8px;
 
   padding-left: 35px;
 
-  border-left:
-    1px solid
-    rgba(255,255,255,0.12);
-
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-
 .initiative-intro-note span {
+  color: var(--bwa-orange-light);
 
-  color:
-    var(--bwa-orange-light);
-
-  font-size: 8px;
-
+  font-size: 10px;
   font-weight: 700;
-
   letter-spacing: 0.15em;
-
 }
 
 
 /* ============================================================
-   06. MAIN INITIATIVES SECTION
+   06. EXPLORE OUR WORK
    ============================================================ */
 
 .initiative-grid-section {
+  padding: var(--section-space) 0;
 
-  padding:
-    var(--section-space) 0;
-
-  background:
-    var(--bwa-cream);
-
+  background: var(--bwa-cream);
 }
 
 
-/* ------------------------------------------------------------
-   Section heading
-   ------------------------------------------------------------ */
+/* Section heading */
 
 .initiative-section-heading {
-
   display: grid;
 
   grid-template-columns:
-    1.1fr 0.9fr;
+    minmax(0, 1.1fr)
+    minmax(0, 0.9fr);
 
   align-items: end;
 
   gap: 70px;
 
   margin-bottom: 60px;
-
 }
-
 
 .initiative-section-heading .eyebrow {
-
   margin-bottom: 16px;
 
-  color:
-    var(--bwa-orange-dark);
+  color: var(--bwa-orange-dark);
 
   font-size: 11px;
-
   font-weight: 700;
-
   letter-spacing: 0.20em;
-
   text-transform: uppercase;
-
 }
 
-
 .initiative-section-heading h2 {
-
   max-width: 720px;
 
   margin: 0;
 
-  color:
-    var(--bwa-green);
+  color: var(--bwa-green);
 
-  font-family:
-    var(--heading-font);
-
-  font-size:
-    clamp(3rem, 5vw, 5rem);
-
+  font-family: var(--heading-font);
+  font-size: clamp(3rem, 5vw, 5rem);
   font-weight: 500;
-
   line-height: 1;
-
-  letter-spacing:
-    -0.025em;
-
+  letter-spacing: -0.025em;
 }
-
 
 .initiative-section-heading h2 em {
-
-  color:
-    var(--bwa-orange);
+  color: var(--bwa-orange-dark);
 
   font-weight: 400;
-
 }
 
-
 .initiative-section-heading > p {
-
   max-width: 500px;
 
   margin: 0;
 
-  color:
-    var(--bwa-muted);
+  color: var(--bwa-muted);
 
   font-size: 15px;
-
   line-height: 1.8;
-
 }
 
 
@@ -651,54 +499,56 @@
    07. INITIATIVE GRID
    ============================================================ */
 
-.initiative-grid {
-
+.initiatives-page .initiative-grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto;
 
-  gap: 20px;
+  align-items: stretch;
+  justify-items: stretch;
 
+  gap: var(--card-gap);
 }
 
 
 /* ============================================================
-   08. INITIATIVE CARD
+   08. INITIATIVE CARD FOUNDATION
    ============================================================ */
 
-.initiative-item {
-
+.initiatives-page .initiative-item {
   position: relative;
 
-  display: block;
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
 
   overflow: hidden;
 
-  background:
-    var(--bwa-white);
+  background: var(--bwa-white);
 
-  border:
-    1px solid var(--bwa-border);
+  border: 1px solid var(--bwa-border);
 
-  color:
-    inherit;
+  color: inherit;
 
   transition:
     transform var(--transition),
-    box-shadow var(--transition);
-
+    box-shadow var(--transition),
+    border-color var(--transition);
 }
 
 
-/* ------------------------------------------------------------
-   Featured card
-   ------------------------------------------------------------ */
+/* ============================================================
+   09. LARGE INITIATIVE CARD
 
-.initiative-item-large {
+   Nrisingha World Peace Message Yajna
+   ============================================================ */
 
-  grid-column:
-    1 / -1;
+.initiatives-page .initiative-item-large {
+  grid-column: 1 / -1;
 
   display: grid;
 
@@ -706,181 +556,233 @@
     minmax(0, 1.15fr)
     minmax(0, 0.85fr);
 
+  align-items: stretch;
 }
 
 
-.initiative-item:hover {
+/* ============================================================
+   10. STANDARD INITIATIVE CARDS
 
-  color:
-    inherit;
+   Janashakti Expo 2026
+   Green Roots
 
-  transform:
-    translateY(-7px);
+   Flexible equal-height structure.
+   Supports additional description paragraphs without overlap.
+   ============================================================ */
 
-  box-shadow:
-    var(--shadow-medium);
+.initiatives-page
+.initiative-item:not(.initiative-item-large) {
+  display: flex;
+  flex-direction: column;
+
+  align-self: stretch;
+
+  height: 100%;
+  min-width: 0;
+}
+
+.initiatives-page
+.initiative-item:not(.initiative-item-large)
+> .initiative-item-image {
+  flex: 0 0 auto;
+
+  width: 100%;
+}
+
+.initiatives-page
+.initiative-item:not(.initiative-item-large)
+> .initiative-item-content {
+  display: flex;
+  flex-direction: column;
+
+  align-items: stretch;
+  justify-content: flex-start;
+
+  flex: 1 1 auto;
+
+  min-width: 0;
+  width: 100%;
+}
+
+
+/* Card hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .initiatives-page .initiative-item:hover {
+    color: inherit;
+
+    transform: translateY(-6px);
+
+    border-color: rgba(24, 60, 43, 0.20);
+
+    box-shadow: var(--shadow-medium);
+  }
+
+  .initiatives-page
+  .initiative-item.reveal.is-visible:hover,
+
+  .initiatives-page
+  .initiative-item.reveal.visible:hover {
+    transform: translateY(-6px);
+  }
 
 }
 
 
 /* ============================================================
-   09. INITIATIVE IMAGE
+   11. INITIATIVE IMAGE
    ============================================================ */
 
 .initiative-item-image {
-
   position: relative;
 
-  height: 420px;
+  display: block;
+
+  width: 100%;
+  height: var(--card-image-height);
 
   overflow: hidden;
 
+  background: var(--bwa-green-light);
 }
 
+.initiatives-page a.initiative-item-image {
+  display: block;
+}
 
-.initiative-item-large
-.initiative-item-image {
-
+.initiative-item-large .initiative-item-image {
   height: 540px;
-
 }
-
 
 .initiative-item-image img {
+  display: block;
 
   width: 100%;
-
   height: 100%;
+  max-width: 100%;
 
-  object-fit:
-    cover;
+  object-fit: cover;
+  object-position: center;
 
-  transition:
-    transform 0.8s ease;
+  transition: transform 0.8s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .initiative-item:hover .initiative-item-image img {
+    transform: scale(1.045);
+  }
 
 }
 
 
-.initiative-item:hover
-.initiative-item-image img {
+/* Desktop large-card image */
 
-  transform:
-    scale(1.055);
+@media (min-width: 992px) {
+
+  .initiative-item-large .initiative-item-image {
+    height: auto;
+    min-height: 540px;
+  }
+
+  .initiative-item-large .initiative-item-image img {
+    position: absolute;
+    inset: 0;
+  }
 
 }
 
 
 /* ============================================================
-   10. IMAGE OVERLAY
+   12. IMAGE OVERLAY
    ============================================================ */
 
 .initiative-item-overlay {
-
   position: absolute;
-
   inset: 0;
 
-  background:
-    linear-gradient(
-      to top,
+  pointer-events: none;
 
-      rgba(16,41,30,0.88),
-
-      rgba(16,41,30,0.20) 62%,
-
-      transparent
-    );
-
+  background: linear-gradient(
+    to top,
+    rgba(16, 41, 30, 0.88),
+    rgba(16, 41, 30, 0.20) 62%,
+    transparent
+  );
 }
 
 
 /* ============================================================
-   11. IMAGE NUMBER
+   13. IMAGE NUMBER
    ============================================================ */
 
 .initiative-item-number {
-
   position: absolute;
 
   top: 24px;
-
   left: 25px;
 
-  color:
-    rgba(255,255,255,0.82);
+  z-index: 1;
 
-  font-size: 10px;
+  color: var(--bwa-white);
 
+  font-size: 11px;
   font-weight: 700;
-
   letter-spacing: 0.16em;
 
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
 }
 
 
 /* ============================================================
-   12. IMAGE LABEL
+   14. IMAGE CATEGORY LABEL
    ============================================================ */
 
 .initiative-item-label {
-
   position: absolute;
 
   top: 20px;
-
   right: 20px;
 
-  padding:
-    8px 11px;
+  z-index: 1;
 
-  background:
-    var(--bwa-orange);
+  max-width: 78%;
 
-  color:
-    var(--bwa-white);
+  padding: 9px 12px;
 
-  font-size: 8px;
+  background: var(--bwa-orange-dark);
+  color: var(--bwa-white);
 
+  font-size: 9px;
   font-weight: 700;
-
-  letter-spacing: 0.13em;
-
+  letter-spacing: 0.10em;
+  line-height: 1.5;
   text-transform: uppercase;
-
 }
 
 
 /* ============================================================
-   13. CARD ARROW
+   15. OPTIONAL CARD ARROW
    ============================================================ */
 
 .initiative-item-arrow {
-
   position: absolute;
 
   right: 25px;
-
   bottom: 23px;
 
   width: 50px;
-
   height: 50px;
 
   display: flex;
-
   align-items: center;
-
   justify-content: center;
 
-  border:
-    1px solid
-    rgba(255,255,255,0.38);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 50%;
 
-  border-radius:
-    50%;
-
-  color:
-    var(--bwa-white);
+  color: var(--bwa-white);
 
   font-size: 21px;
 
@@ -888,1798 +790,1921 @@
     background var(--transition),
     border-color var(--transition),
     transform var(--transition);
-
 }
 
+.initiative-item:hover .initiative-item-arrow {
+  background: var(--bwa-orange-dark);
+  border-color: var(--bwa-orange-dark);
 
-.initiative-item:hover
-.initiative-item-arrow {
-
-  background:
-    var(--bwa-orange);
-
-  border-color:
-    var(--bwa-orange);
-
-  transform:
-    translateX(5px);
-
+  transform: translateX(5px);
 }
 
 
 /* ============================================================
-   14. CARD CONTENT
+   16. INITIATIVE CARD CONTENT
    ============================================================ */
 
-.initiative-item-content {
+.initiatives-page .initiative-item-content {
+  min-width: 0;
 
   padding:
-    30px 32px 34px;
-
+    var(--card-padding)
+    var(--card-padding)
+    34px;
 }
 
-
+.initiatives-page
 .initiative-item-large
 .initiative-item-content {
-
   display: flex;
+  flex-direction: column;
+  justify-content: center;
 
-  flex-direction:
-    column;
-
-  justify-content:
-    center;
-
-  padding:
-    55px 60px;
-
+  padding: 55px 60px;
 }
 
 
-/* ------------------------------------------------------------
-   Category
-   ------------------------------------------------------------ */
+/* Initiative category */
 
 .initiative-category {
-
   display: block;
 
-  margin-bottom: 13px;
+  margin: 0 0 13px;
 
-  color:
-    var(--bwa-orange);
+  color: var(--bwa-orange-dark);
 
-  font-size: 9px;
-
+  font-size: 10px;
   font-weight: 700;
-
-  letter-spacing: 0.13em;
-
-  line-height: 1.4;
-
+  letter-spacing: 0.12em;
+  line-height: 1.5;
   text-transform: uppercase;
-
 }
 
 
-/* ------------------------------------------------------------
-   Card title
-   ------------------------------------------------------------ */
+/* Initiative title */
 
-.initiative-item-content h3 {
+.initiatives-page .initiative-item-content h3 {
+  margin: 0 0 15px;
 
-  margin:
-    0 0 15px;
+  color: var(--bwa-green);
 
-  color:
-    var(--bwa-green);
-
-  font-family:
-    var(--heading-font);
-
+  font-family: var(--heading-font);
   font-size: 42px;
-
   font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
 
-  line-height: 1.02;
-
-  letter-spacing:
-    -0.02em;
-
+  overflow-wrap: break-word;
 }
 
-
+.initiatives-page
 .initiative-item-large
 .initiative-item-content h3 {
+  max-width: 500px;
 
-  max-width:
-    500px;
-
-  font-size:
-    clamp(3.2rem, 5vw, 5rem);
-
+  font-size: clamp(3.2rem, 5vw, 5rem);
 }
-
 
 .initiative-item-content h3 em {
+  display: block;
 
-  display:
-    block;
+  color: var(--bwa-orange-dark);
 
-  color:
-    var(--bwa-orange);
-
-  font-weight:
-    400;
-
+  font-weight: 400;
 }
 
 
-/* ------------------------------------------------------------
-   Card description
-   ------------------------------------------------------------ */
+/* Initiative description */
 
-.initiative-item-content p {
+.initiatives-page .initiative-item-content p {
+  max-width: 700px;
 
-  max-width:
-    700px;
+  margin: 0 0 18px;
 
-  margin:
-    0 0 25px;
+  color: var(--bwa-text);
 
-  color:
-    var(--bwa-muted);
+  font-size: 15px;
+  line-height: 1.8;
 
-  font-size: 14px;
+  overflow-wrap: break-word;
+}
 
-  line-height: 1.75;
-
+.initiative-item-content > p:last-of-type {
+  margin-bottom: 0;
 }
 
 
-/* ------------------------------------------------------------
-   Card link
-   ------------------------------------------------------------ */
+/* ============================================================
+   17. INITIATIVE POST TAGLINE
+   ============================================================ */
 
-.initiative-item-link {
+.initiatives-page
+.initiative-item-content
+.initiative-post-tagline {
+  margin: 0 0 18px;
 
+  color: var(--bwa-orange-dark);
+
+  font-family: var(--heading-font);
+  font-size: 19px;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+
+/* ============================================================
+   18. COLLABORATION LABEL
+   ============================================================ */
+
+.initiatives-page
+.initiative-item-content
+.initiative-collaboration {
+  margin: 0 0 20px;
+
+  color: var(--bwa-green);
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+
+/* ============================================================
+   19. INITIATIVE ACTION LINKS
+   ============================================================ */
+
+.initiatives-page .initiative-item-link {
   display: flex;
-
   align-items: center;
-
   justify-content: space-between;
 
-  padding-top:
-    17px;
+  gap: 12px;
 
-  border-top:
-    1px solid var(--bwa-border);
+  min-height: 44px;
 
-  color:
-    var(--bwa-green);
+  padding-top: 17px;
 
-  font-size: 9px;
+  border-top: 1px solid var(--bwa-border);
 
+  color: var(--bwa-green);
+
+  font-size: 11px;
   font-weight: 700;
-
-  letter-spacing: 0.12em;
-
+  letter-spacing: 0.09em;
+  line-height: 1.5;
   text-transform: uppercase;
 
+  transition: color var(--transition-fast);
 }
 
-
 .initiative-item-link span {
+  flex-shrink: 0;
 
-  color:
-    var(--bwa-orange);
+  color: var(--bwa-orange-dark);
 
   font-size: 18px;
+  line-height: 1;
 
-  transition:
-    transform var(--transition-fast);
+  transition: transform var(--transition-fast);
+}
 
+.initiative-item-link:hover {
+  color: var(--bwa-orange-dark);
+}
+
+.initiative-item-link:hover span {
+  transform: translateX(5px);
 }
 
 
-.initiative-item:hover
-.initiative-item-link span {
+/* Standard card footer alignment */
 
-  transform:
-    translateX(5px);
+.initiatives-page
+.initiative-item:not(.initiative-item-large)
+.initiative-item-content > .initiative-item-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex: 0 0 auto;
+
+  width: 100%;
+  min-height: 44px;
+
+  margin-top: auto;
+
+  padding: 17px 0 0;
+
+  border-top: 1px solid var(--bwa-border);
+}
+
+
+/* ============================================================
+   20. SOCIAL MEDIA LINKS
+   ============================================================ */
+
+.initiative-social-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 24px;
+}
+
+.initiatives-page
+.initiative-social-links
+.initiative-item-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  min-height: 44px;
+
+  margin: 0;
+  padding: 10px 17px;
+
+  border: 1px solid rgba(16, 41, 30, 0.22);
+
+  background: transparent;
+  color: var(--bwa-green);
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  transition:
+    background var(--transition),
+    color var(--transition),
+    border-color var(--transition);
+}
+
+.initiatives-page
+.initiative-social-links
+.initiative-item-link:hover {
+  background: var(--bwa-green);
+  border-color: var(--bwa-green);
+
+  color: var(--bwa-white);
+}
+
+.initiative-social-links .initiative-item-link span {
+  flex-shrink: 0;
+
+  font-size: 16px;
+}
+
+.initiative-social-links
+.initiative-item-link:hover span {
+  color: var(--bwa-orange-light);
+
+  transform: translate(3px, -3px);
+}
+
+
+/* ============================================================
+   21. EVENT DETAILS
+
+   Shared event information component.
+   ============================================================ */
+
+.initiatives-page .initiative-event-details {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(var(--event-row-height), 1fr);
+
+  align-items: stretch;
+
+  flex-shrink: 0;
+
+  gap: 0;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 25px 0 24px;
+
+  padding: 5px 20px;
+
+  background: rgba(16, 41, 30, 0.045);
+
+  border-left: 3px solid var(--bwa-green);
+}
+
+
+/* Individual event row */
+
+.initiatives-page .initiative-event-details > div {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: flex-start;
+  align-items: flex-start;
+
+  gap: 5px;
+
+  min-width: 0;
+  min-height: var(--event-row-height);
+
+  padding: 17px 0;
+
+  border-bottom: 1px solid var(--bwa-border);
+}
+
+.initiatives-page
+.initiative-event-details > div:last-child {
+  border-bottom: 0;
+}
+
+
+/* Event label */
+
+.initiative-event-details span {
+  display: block;
+
+  margin: 0;
+
+  color: var(--bwa-orange-dark);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+
+/* Event primary information */
+
+.initiative-event-details strong {
+  display: block;
+
+  margin: 0;
+
+  color: var(--bwa-green);
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* Event secondary information */
+
+.initiative-event-details small {
+  display: block;
+
+  margin: 0;
+
+  color: var(--bwa-text);
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.initiative-event-details time {
+  color: inherit;
+
+  font: inherit;
+}
+
+
+/* ============================================================
+   22. DESKTOP CARD SYNCHRONISATION
+
+   Equal-height images, flexible descriptions,
+   aligned event information and bottom action links.
+
+   No paragraph-specific grid positioning.
+   ============================================================ */
+
+@media (min-width: 992px) {
+
+  .initiatives-page
+  .initiative-item:not(.initiative-item-large)
+  .initiative-item-content > .initiative-category {
+    min-height: 30px;
+  }
+
+  .initiatives-page
+  .initiative-item:not(.initiative-item-large)
+  .initiative-item-content > h3 {
+    min-height: 2.12em;
+  }
+
+  .initiatives-page
+  .initiative-item:not(.initiative-item-large)
+  .initiative-item-content > .initiative-post-tagline {
+    min-height: 2.8em;
+  }
+
+  .initiatives-page
+  .initiative-item:not(.initiative-item-large)
+  .initiative-item-content > .initiative-collaboration {
+    min-height: 38px;
+  }
+
+  .initiatives-page
+  .initiative-item:not(.initiative-item-large)
+  .initiative-item-content > p:last-of-type {
+    margin-bottom: 28px;
+  }
+
+  .initiatives-page
+  .initiative-item:not(.initiative-item-large)
+  .initiative-item-content > .initiative-event-details {
+    flex: 0 0 auto;
+
+    min-height: calc(
+      var(--event-row-height) * 2 + 10px
+    );
+
+    margin-top: auto;
+    margin-bottom: 24px;
+  }
+
+  .initiatives-page
+  .initiative-item:not(.initiative-item-large)
+  .initiative-event-details + .initiative-item-link {
+    margin-top: 0;
+  }
 
 }
 
 
 /* ============================================================
-   15. FEATURED INITIATIVE SECTION
+   23. FEATURED INITIATIVE SECTION
+
+   Bengal 2047
    ============================================================ */
 
 .initiative-feature-section {
+  padding: var(--section-space) 0;
 
-  padding:
-    var(--section-space) 0;
-
-  background:
-    var(--bwa-white);
-
+  background: var(--bwa-white);
 }
 
-
-.initiative-feature {
-
+.initiatives-page .initiative-feature {
   display: grid;
 
   grid-template-columns:
     minmax(0, 1.05fr)
     minmax(0, 0.95fr);
 
-  min-height:
-    570px;
+  align-items: stretch;
 
-  overflow:
-    hidden;
+  min-height: 570px;
 
-  background:
-    var(--bwa-green);
+  overflow: hidden;
 
+  background: var(--bwa-green);
 }
 
 
 /* ============================================================
-   16. FEATURE IMAGE
+   24. FEATURED INITIATIVE IMAGE
    ============================================================ */
 
-.initiative-feature-image {
+.initiatives-page .initiative-feature-image {
+  position: relative;
 
-  position:
-    relative;
+  min-width: 0;
+  min-height: 570px;
 
-  min-height:
-    570px;
+  background-color: var(--bwa-green-light);
 
-  background:
-
-    linear-gradient(
-      rgba(16,41,30,0.12),
-      rgba(16,41,30,0.25)
-    ),
-
-    url("../images/banner-large-image2.jpg")
-    center / cover no-repeat;
-
-  transition:
-    transform 0.7s ease;
-
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 
+/* Bengal 2047 background */
+
+.initiatives-page .bengal-feature-image {
+  background-image:
+    linear-gradient(
+      rgba(16, 41, 30, 0.12),
+      rgba(16, 41, 30, 0.25)
+    ),
+    url("../images/banner-large-image3.jpg");
+
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.initiatives-page
 .initiative-feature:hover
 .initiative-feature-image {
-
-  transform:
-    scale(1.015);
-
+  transform: none;
 }
 
 
 /* ============================================================
-   17. FEATURE IMAGE LABEL
+   25. FEATURED IMAGE LABEL
    ============================================================ */
 
 .initiative-image-label {
+  position: absolute;
 
-  position:
-    absolute;
+  top: 28px;
+  left: 28px;
 
-  top:
-    28px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
 
-  left:
-    28px;
-
-  display:
-    flex;
-
-  align-items:
-    center;
-
-  gap:
-    10px;
-
+  gap: 10px;
 }
-
 
 .initiative-image-label span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-  display:
-    inline-flex;
+  min-height: 30px;
 
-  align-items:
-    center;
+  padding: 0 12px;
 
-  justify-content:
-    center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
 
-  min-height:
-    30px;
+  background: rgba(16, 41, 30, 0.78);
+  color: var(--bwa-white);
 
-  padding:
-    0 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 
-  border:
-    1px solid
-    rgba(255,255,255,0.25);
-
-  background:
-    rgba(16,41,30,0.68);
-
-  color:
-    var(--bwa-white);
-
-  font-size:
-    9px;
-
-  font-weight:
-    700;
-
-  letter-spacing:
-    0.14em;
-
-  text-transform:
-    uppercase;
-
-  backdrop-filter:
-    blur(5px);
-
+  backdrop-filter: blur(5px);
 }
 
 
 /* ============================================================
-   18. FEATURE CONTENT
+   26. FEATURED INITIATIVE CONTENT
    ============================================================ */
 
-.initiative-feature-content {
+.initiatives-page .initiative-feature-content {
+  position: relative;
 
-  display:
-    flex;
+  z-index: 1;
 
-  flex-direction:
-    column;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 
-  justify-content:
-    center;
+  min-width: 0;
 
-  padding:
-    65px 70px;
+  padding: 65px 70px;
 
+  background: var(--bwa-green);
 }
-
 
 .initiative-feature-content .eyebrow {
+  margin-bottom: 18px;
 
-  margin-bottom:
-    18px;
+  color: var(--bwa-orange-light);
 
-  color:
-    var(--bwa-orange-light);
-
-  font-size:
-    11px;
-
-  font-weight:
-    700;
-
-  letter-spacing:
-    0.18em;
-
-  text-transform:
-    uppercase;
-
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
 
-/* ------------------------------------------------------------
-   Feature title
-   ------------------------------------------------------------ */
+/* Featured title */
 
-.initiative-feature-content h3 {
+.initiatives-page .initiative-feature-content h3 {
+  max-width: 520px;
 
-  max-width:
-    520px;
+  margin: 0 0 14px;
 
-  margin:
-    0 0 14px;
+  color: var(--bwa-white);
 
-  color:
-    var(--bwa-white);
+  font-family: var(--heading-font);
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
 
-  font-family:
-    var(--heading-font);
-
-  font-size:
-    clamp(3rem, 5vw, 5rem);
-
-  font-weight:
-    500;
-
-  line-height:
-    0.98;
-
-  letter-spacing:
-    -0.025em;
-
+  overflow-wrap: break-word;
 }
-
 
 .initiative-feature-content h3 em {
+  display: block;
 
-  display:
-    block;
+  color: var(--bwa-orange-light);
 
-  color:
-    var(--bwa-orange-light);
-
-  font-weight:
-    400;
-
+  font-weight: 400;
 }
 
 
-/* ------------------------------------------------------------
-   Feature tagline
-   ------------------------------------------------------------ */
+/* Featured tagline */
 
-.initiative-tagline {
+.initiatives-page .initiative-tagline {
+  margin: 0 0 25px;
 
-  margin:
-    0 0 25px;
+  color: var(--bwa-orange-light);
 
-  color:
-    var(--bwa-orange-light);
-
-  font-size:
-    11px;
-
-  font-weight:
-    700;
-
-  letter-spacing:
-    0.15em;
-
-  text-transform:
-    uppercase;
-
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1.7;
+  text-transform: uppercase;
 }
 
 
-/* ------------------------------------------------------------
-   Feature description
-   ------------------------------------------------------------ */
+/* Featured description */
 
-.initiative-description {
+.initiatives-page .initiative-description {
+  max-width: 550px;
 
-  max-width:
-    510px;
+  margin: 0 0 18px;
 
-  margin:
-    0 0 35px;
+  color: rgba(255, 255, 255, 0.84);
 
-  color:
-    rgba(255,255,255,0.70);
-
-  font-size:
-    14px;
-
-  line-height:
-    1.8;
-
+  font-size: 15px;
+  line-height: 1.8;
 }
 
 
 /* ============================================================
-   19. FEATURE META
+   27. FEATURED INITIATIVE METADATA
    ============================================================ */
 
-.initiative-meta {
+.initiatives-page .initiative-meta {
+  display: grid;
 
-  display:
-    grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
+  align-items: stretch;
 
-  gap:
-    25px;
+  gap: 25px;
 
-  max-width:
-    520px;
+  max-width: 550px;
 
-  margin-bottom:
-    35px;
-
+  margin-top: 12px;
+  margin-bottom: 35px;
 }
-
 
 .initiative-meta > div {
+  min-width: 0;
 
-  padding-top:
-    15px;
+  padding-top: 15px;
 
-  border-top:
-    1px solid
-    rgba(255,255,255,0.16);
-
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
-
 
 .initiative-meta span {
+  display: block;
 
-  display:
-    block;
+  margin-bottom: 7px;
 
-  margin-bottom:
-    7px;
+  color: rgba(255, 255, 255, 0.72);
 
-  color:
-    rgba(255,255,255,0.42);
-
-  font-size:
-    8px;
-
-  font-weight:
-    700;
-
-  letter-spacing:
-    0.14em;
-
-  text-transform:
-    uppercase;
-
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
-
 
 .initiative-meta strong {
+  display: block;
 
-  color:
-    var(--bwa-white);
+  color: var(--bwa-white);
 
-  font-size:
-    12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
 
-  font-weight:
-    600;
-
+  overflow-wrap: break-word;
 }
 
 
 /* ============================================================
-   20. FEATURE ACTIONS
+   28. FEATURED INITIATIVE ACTIONS
    ============================================================ */
 
-.initiative-actions {
+.initiatives-page .initiative-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
 
-  display:
-    flex;
-
-  align-items:
-    center;
-
-  flex-wrap:
-    wrap;
-
-  gap:
-    25px;
-
+  gap: 25px;
 }
-
 
 .initiative-actions .btn {
+  display: inline-flex;
+  align-items: center;
 
-  display:
-    inline-flex;
+  gap: 10px;
 
-  align-items:
-    center;
-
-  gap:
-    10px;
-
+  min-height: 44px;
 }
-
 
 .initiative-actions .btn span {
+  flex-shrink: 0;
 
-  font-size:
-    16px;
+  font-size: 16px;
 
-  transition:
-    transform var(--transition-fast);
-
+  transition: transform var(--transition-fast);
 }
 
-
 .initiative-actions .btn:hover span {
+  transform: translateX(4px);
+}
 
-  transform:
-    translateX(4px);
+.initiatives-page
+.initiative-actions
+.btn-bwa:hover {
+  background: var(--bwa-white);
+  border-color: var(--bwa-white);
 
+  color: var(--bwa-green);
 }
 
 
 /* ============================================================
-   21. APPROACH / IMPACT
+   29. OUR APPROACH
    ============================================================ */
 
-.impact-section {
+.initiatives-page .impact-section {
+  padding: var(--section-space) 0;
 
-  padding:
-    var(--section-space) 0;
-
-  background:
-    var(--bwa-white);
-
+  background: var(--bwa-white);
 }
-
 
 .approach-list {
-
-  border-top:
-    1px solid
-    var(--bwa-border);
-
+  border-top: 1px solid var(--bwa-border);
 }
 
-
 .approach-item {
+  display: grid;
 
-  display:
-    grid;
+  grid-template-columns: 90px minmax(0, 1fr);
 
-  grid-template-columns:
-    90px 1fr;
+  align-items: center;
 
-  align-items:
-    center;
+  gap: 30px;
 
-  gap:
-    30px;
+  min-height: 130px;
 
-  min-height:
-    130px;
+  padding: 25px 0;
 
-  padding:
-    25px 0;
-
-  border-bottom:
-    1px solid
-    var(--bwa-border);
+  border-bottom: 1px solid var(--bwa-border);
 
   transition:
     padding var(--transition),
     background var(--transition);
-
 }
 
+@media (hover: hover) and (pointer: fine) {
 
-.approach-item:hover {
+  .approach-item:hover {
+    padding-left: 15px;
 
-  padding-left:
-    15px;
-
-  background:
-    rgba(24,60,43,0.025);
+    background: rgba(24, 60, 43, 0.025);
+  }
 
 }
-
 
 .approach-item > span {
+  color: var(--bwa-orange-dark);
 
-  color:
-    var(--bwa-orange);
-
-  font-family:
-    var(--heading-font);
-
-  font-size:
-    30px;
-
+  font-family: var(--heading-font);
+  font-size: 30px;
 }
-
 
 .approach-item h3 {
+  margin: 0 0 6px;
 
-  margin:
-    0 0 6px;
+  color: var(--bwa-green);
 
-  color:
-    var(--bwa-green);
-
-  font-family:
-    var(--heading-font);
-
-  font-size:
-    28px;
-
-  font-weight:
-    500;
-
+  font-family: var(--heading-font);
+  font-size: 28px;
+  font-weight: 500;
 }
 
-
 .approach-item p {
+  margin: 0;
 
-  margin:
-    0;
+  color: var(--bwa-muted);
 
-  color:
-    var(--bwa-muted);
-
-  font-size:
-    13px;
-
-  line-height:
-    1.7;
-
+  font-size: 15px;
+  line-height: 1.7;
 }
 
 
 /* ============================================================
-   22. CTA
+   30. GET INVOLVED
    ============================================================ */
 
 .initiative-cta {
+  padding: 90px 0;
 
-  padding:
-    90px 0;
-
-  background:
-    var(--bwa-green-dark);
-
+  background: var(--bwa-green-dark);
 }
-
 
 .initiative-cta-inner {
+  position: relative;
 
-  position:
-    relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
-  display:
-    flex;
+  gap: 60px;
 
-  align-items:
-    center;
+  padding: 65px;
 
-  justify-content:
-    space-between;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-left: 4px solid var(--bwa-orange);
 
-  gap:
-    60px;
+  background: rgba(255, 255, 255, 0.035);
 
-  padding:
-    65px;
-
-  border:
-    1px solid
-    rgba(255,255,255,0.10);
-
-  border-left:
-    4px solid
-    var(--bwa-orange);
-
-  background:
-    rgba(255,255,255,0.035);
-
-  overflow:
-    hidden;
-
+  overflow: hidden;
 }
 
+
+/* Decorative letter */
 
 .initiative-cta-inner::after {
+  content: "B";
 
-  content:
-    "B";
+  position: absolute;
 
-  position:
-    absolute;
+  right: -20px;
+  bottom: -125px;
 
-  right:
-    -20px;
+  color: rgba(255, 255, 255, 0.025);
 
-  bottom:
-    -125px;
+  font-family: var(--heading-font);
+  font-size: 350px;
+  line-height: 1;
 
-  color:
-    rgba(255,255,255,0.025);
-
-  font-family:
-    var(--heading-font);
-
-  font-size:
-    350px;
-
-  line-height:
-    1;
-
-  pointer-events:
-    none;
-
+  pointer-events: none;
 }
-
 
 .initiative-cta-inner > div {
+  position: relative;
 
-  position:
-    relative;
+  z-index: 2;
 
-  z-index:
-    2;
-
+  min-width: 0;
 }
 
+
+/* CTA eyebrow */
 
 .initiative-cta-inner .eyebrow {
+  margin-bottom: 15px;
 
-  margin-bottom:
-    15px;
+  color: var(--bwa-orange-light);
 
-  color:
-    var(--bwa-orange-light);
-
-  font-size:
-    10px;
-
-  font-weight:
-    700;
-
-  letter-spacing:
-    0.18em;
-
-  text-transform:
-    uppercase;
-
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
+
+/* CTA title */
 
 .initiative-cta-inner h2 {
+  max-width: 750px;
 
-  max-width:
-    750px;
+  margin: 0 0 15px;
 
-  margin:
-    0 0 15px;
+  color: var(--bwa-white);
 
-  color:
-    var(--bwa-white);
+  font-family: var(--heading-font);
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  font-weight: 500;
+  line-height: 1.05;
 
-  font-family:
-    var(--heading-font);
-
-  font-size:
-    clamp(2.8rem, 5vw, 4.8rem);
-
-  font-weight:
-    500;
-
-  line-height:
-    1;
-
+  overflow-wrap: break-word;
 }
-
 
 .initiative-cta-inner h2 em {
+  color: var(--bwa-orange-light);
 
-  color:
-    var(--bwa-orange-light);
-
-  font-weight:
-    400;
-
+  font-weight: 400;
 }
 
+
+/* CTA description */
 
 .initiative-cta-inner p {
+  max-width: 720px;
 
-  margin:
-    0;
+  margin: 0;
 
-  color:
-    rgba(255,255,255,0.60);
+  color: rgba(255, 255, 255, 0.80);
 
-  font-size:
-    14px;
-
+  font-size: 15px;
+  line-height: 1.75;
 }
 
 
+/* CTA button */
+
 .initiative-cta-inner .btn {
+  position: relative;
 
-  position:
-    relative;
+  z-index: 2;
 
-  z-index:
-    2;
+  flex-shrink: 0;
 
-  flex-shrink:
-    0;
+  min-height: 44px;
+}
 
+.initiatives-page
+.initiative-cta-inner
+.btn-bwa:hover {
+  background: var(--bwa-white);
+  border-color: var(--bwa-white);
+
+  color: var(--bwa-green);
 }
 
 
 /* ============================================================
-   23. REVEAL ANIMATION
-   IMPORTANT:
-   script.js uses .is-visible
-   NOT .visible
+   31. FOOTER AND DEVELOPER ATTRIBUTION
+
+   Main footer layout inherited from style.css.
+   ============================================================ */
+
+.initiatives-page .footer-credit a {
+  color: var(--bwa-orange-light);
+
+  font-weight: 700;
+
+  text-underline-offset: 4px;
+
+  transition: color var(--transition-fast);
+}
+
+.initiatives-page .footer-credit a:hover,
+.initiatives-page .footer-credit a:focus-visible {
+  color: var(--bwa-white);
+
+  text-decoration: underline;
+}
+
+
+/* ============================================================
+   32. REVEAL ANIMATIONS
+
+   Compatible with existing script.js.
    ============================================================ */
 
 .initiatives-page .reveal {
+  opacity: 0;
 
-  opacity:
-    0;
-
-  transform:
-    translateY(25px);
+  transform: translateY(25px);
 
   transition:
     opacity 0.8s ease,
     transform 0.8s ease;
+}
 
+.initiatives-page .reveal.is-visible,
+.initiatives-page .reveal.visible,
+.initiatives-page .reveal:focus-within {
+  opacity: 1;
+
+  transform: translateY(0);
 }
 
 
-.initiatives-page .reveal.is-visible {
+/* Card animation transitions */
 
-  opacity:
-    1;
+.initiatives-page .initiative-item.reveal {
+  transition:
+    opacity 0.8s ease,
+    transform 0.6s ease,
+    box-shadow var(--transition),
+    border-color var(--transition);
+}
 
-  transform:
-    translateY(0);
-
+.initiatives-page .approach-item.reveal {
+  transition:
+    opacity 0.8s ease,
+    transform 0.6s ease,
+    padding var(--transition),
+    background var(--transition);
 }
 
 
-/* ============================================================
-   24. STAGGERED REVEAL
-   ============================================================ */
+/* Staggered card animations */
 
-.initiative-grid
-.initiative-item:nth-child(1) {
+.initiative-grid .initiative-item:nth-child(1) {
+  transition-delay: 0.05s;
+}
 
-  transition-delay:
-    0.05s;
+.initiative-grid .initiative-item:nth-child(2) {
+  transition-delay: 0.12s;
+}
 
+.initiative-grid .initiative-item:nth-child(3) {
+  transition-delay: 0.19s;
 }
 
 
-.initiative-grid
-.initiative-item:nth-child(2) {
-
-  transition-delay:
-    0.12s;
-
-}
-
-
-.initiative-grid
-.initiative-item:nth-child(3) {
-
-  transition-delay:
-    0.19s;
-
-}
-
+/* Staggered approach animations */
 
 .approach-item:nth-child(1) {
-
-  transition-delay:
-    0.05s;
-
+  transition-delay: 0.05s;
 }
-
 
 .approach-item:nth-child(2) {
-
-  transition-delay:
-    0.10s;
-
+  transition-delay: 0.10s;
 }
-
 
 .approach-item:nth-child(3) {
-
-  transition-delay:
-    0.15s;
-
+  transition-delay: 0.15s;
 }
-
 
 .approach-item:nth-child(4) {
-
-  transition-delay:
-    0.20s;
-
+  transition-delay: 0.20s;
 }
 
 
 /* ============================================================
-   25. GENERAL IMAGE BEHAVIOUR
+   33. ANCHOR SCROLL ALIGNMENT
    ============================================================ */
 
-.initiatives-page img {
+.initiatives-page #initiative-grid,
+.initiatives-page #nrisingha-yajna,
+.initiatives-page #janashakti-expo,
+.initiatives-page #green-roots,
+.initiatives-page #featured-initiative,
+.initiatives-page #our-approach,
+.initiatives-page #get-involved {
+  scroll-margin-top: 100px;
+}
 
-  backface-visibility:
-    hidden;
+
+/* ============================================================
+   34. RESPONSIVE — LARGE DESKTOP
+   ============================================================ */
+
+@media (min-width: 1400px) {
+
+  .initiatives-page .initiative-grid-section > .container,
+  .initiatives-page .initiative-feature-section > .container,
+  .initiatives-page .impact-section > .container,
+  .initiatives-page .initiative-cta > .container,
+  .initiatives-page .initiative-intro-strip > .container {
+    max-width: var(--initiative-width);
+  }
 
 }
 
 
 /* ============================================================
-   26. TABLET
+   35. RESPONSIVE — SMALL DESKTOP
    ============================================================ */
 
 @media (max-width: 1199px) {
 
+  .initiatives-page {
+    --card-padding: 28px;
+    --card-image-height: 370px;
+    --event-row-height: 110px;
+    --section-space: 95px;
+  }
+
+
+  /* Section headings */
+
   .initiative-section-heading {
-
-    gap:
-      45px;
-
+    gap: 45px;
   }
 
 
-  .initiative-item-content h3 {
+  /* Initiative cards */
 
-    font-size:
-      37px;
-
+  .initiatives-page .initiative-item-content h3 {
+    font-size: 37px;
   }
 
-
+  .initiatives-page
   .initiative-item-large
   .initiative-item-content {
+    padding: 45px;
+  }
 
-    padding:
-      45px;
-
+  .initiatives-page
+  .initiative-item-large
+  .initiative-item-content h3 {
+    font-size: clamp(2.8rem, 4.8vw, 4rem);
   }
 
 
-  .initiative-feature-content {
+  /* Featured initiative */
 
-    padding:
-      55px;
+  .initiatives-page .initiative-feature-content {
+    padding: 45px;
+  }
 
+  .initiatives-page .initiative-feature-content h3 {
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+  }
+
+
+  /* Social links */
+
+  .initiative-social-links {
+    gap: 10px;
+  }
+
+  .initiatives-page
+  .initiative-social-links
+  .initiative-item-link {
+    padding: 10px 13px;
+
+    font-size: 11px;
+  }
+
+
+  /* Introduction */
+
+  .initiative-intro-copy {
+    padding: 0 35px;
+  }
+
+
+  /* CTA */
+
+  .initiative-cta-inner {
+    gap: 40px;
+
+    padding: 50px;
   }
 
 }
 
 
 /* ============================================================
-   27. TABLET / SMALL LAPTOP
+   36. RESPONSIVE — TABLET
    ============================================================ */
 
 @media (max-width: 991px) {
 
+  .initiatives-page {
+    --card-padding: 32px;
+    --card-image-height: 420px;
+    --event-row-height: 0px;
+    --section-space: 85px;
+    --card-gap: 25px;
+  }
 
-  /* ----------------------------------------------------------
-     Hero
-     ---------------------------------------------------------- */
+
+  /* Hero */
 
   .initiatives-hero .display-title {
-
-    max-width:
-      800px;
-
+    max-width: 800px;
   }
-
 
   .initiatives-hero .hero-copy {
-
-    max-width:
-      580px;
-
+    max-width: 580px;
   }
 
 
-  /* ----------------------------------------------------------
-     Intro
-     ---------------------------------------------------------- */
+  /* Introduction */
 
   .initiative-intro-grid {
-
     grid-template-columns:
-      1fr 2fr;
-
+      minmax(0, 1fr)
+      minmax(0, 2fr);
   }
-
 
   .initiative-intro-note {
-
-    display:
-      none;
-
+    display: none;
   }
-
 
   .initiative-intro-copy {
-
-    padding-right:
-      0;
-
+    padding-right: 0;
   }
 
 
-  /* ----------------------------------------------------------
-     Section heading
-     ---------------------------------------------------------- */
+  /* Section heading */
 
   .initiative-section-heading {
+    grid-template-columns: minmax(0, 1fr);
 
-    grid-template-columns:
-      1fr;
+    gap: 25px;
 
-    gap:
-      25px;
-
-    margin-bottom:
-      45px;
-
+    margin-bottom: 45px;
   }
-
 
   .initiative-section-heading > p {
-
-    max-width:
-      650px;
-
+    max-width: 650px;
   }
 
 
-  /* ----------------------------------------------------------
-     Initiative grid
-     ---------------------------------------------------------- */
+  /* Initiative grid */
 
-  .initiative-grid {
+  .initiatives-page .initiative-grid {
+    grid-template-columns: minmax(0, 1fr);
 
-    grid-template-columns:
-      1fr;
+    gap: var(--card-gap);
+  }
 
+  .initiatives-page .initiative-item-large {
+    grid-column: auto;
+
+    display: block;
+
+    height: auto;
+  }
+
+  .initiative-item-large .initiative-item-image {
+    height: 430px;
+  }
+
+  .initiatives-page
+  .initiative-item:not(.initiative-item-large) {
+    height: auto;
   }
 
 
-  .initiative-item-large {
+  /* Event information */
 
-    grid-column:
-      auto;
+  .initiatives-page
+  .initiative-item:not(.initiative-item-large)
+  .initiative-item-content > .initiative-event-details {
+    min-height: 0;
 
-    display:
-      block;
+    margin-top: 25px;
+    margin-bottom: 24px;
+  }
 
+  .initiatives-page .initiative-event-details {
+    grid-auto-rows: auto;
+  }
+
+  .initiatives-page .initiative-event-details > div {
+    min-height: 0;
+  }
+
+  .initiatives-page
+  .initiative-item:not(.initiative-item-large)
+  .initiative-item-content > .initiative-item-link {
+    margin-top: 0;
   }
 
 
-  .initiative-item-large
-  .initiative-item-image {
+  /* Featured Bengal 2047 */
 
-    height:
-      430px;
+  .initiatives-page .initiative-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
+  .initiatives-page .initiative-feature-image {
+    min-height: 480px;
+  }
+
+  .initiatives-page .initiative-feature-content {
+    padding: 65px 55px;
+  }
+
+  .initiatives-page .initiative-description {
+    max-width: 100%;
   }
 
 
-  /* ----------------------------------------------------------
-     Featured initiative
-     ---------------------------------------------------------- */
-
-  .initiative-feature {
-
-    grid-template-columns:
-      1fr;
-
-  }
-
-
-  .initiative-feature-image {
-
-    min-height:
-      480px;
-
-  }
-
-
-  .initiative-feature-content {
-
-    padding:
-      65px 55px;
-
-  }
-
-
-  /* ----------------------------------------------------------
-     CTA
-     ---------------------------------------------------------- */
+  /* Get involved */
 
   .initiative-cta-inner {
+    align-items: flex-start;
+    flex-direction: column;
 
-    align-items:
-      flex-start;
+    gap: 30px;
 
-    flex-direction:
-      column;
-
-    padding:
-      55px 45px;
-
+    padding: 55px 45px;
   }
 
 }
 
 
 /* ============================================================
-   28. MOBILE
+   37. RESPONSIVE — MOBILE
    ============================================================ */
 
 @media (max-width: 767px) {
 
+  .initiatives-page {
+    --card-padding: 25px;
+    --card-image-height: 320px;
+    --section-space: 75px;
+    --card-gap: 22px;
+  }
 
-  /* ----------------------------------------------------------
-     Hero
-     ---------------------------------------------------------- */
+
+  /* Hero */
 
   .initiatives-hero {
-
-    min-height:
-      100svh;
-
+    min-height: 100vh;
+    min-height: 100svh;
   }
 
+  .initiatives-hero .hero-content > .row {
+    padding-top: 120px;
+  }
 
   .initiatives-hero .hero-overlay {
-
-    background:
-      linear-gradient(
-        90deg,
-
-        rgba(16,41,30,0.94),
-
-        rgba(16,41,30,0.56)
-      );
-
+    background: linear-gradient(
+      90deg,
+      rgba(16, 41, 30, 0.94),
+      rgba(16, 41, 30, 0.65)
+    );
   }
-
 
   .initiatives-hero .display-title {
-
-    font-size:
-      clamp(3.1rem, 13vw, 5rem);
-
-    line-height:
-      0.98;
-
+    font-size: clamp(2.8rem, 11vw, 5rem);
+    line-height: 1.02;
   }
-
 
   .initiatives-hero .hero-copy {
+    max-width: 100%;
 
-    max-width:
-      100%;
-
-    font-size:
-      15px;
-
-    line-height:
-      1.7;
-
+    font-size: 15px;
+    line-height: 1.7;
   }
-
 
   .initiatives-hero .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
 
-    align-items:
-      flex-start;
-
-    flex-direction:
-      column;
-
-    gap:
-      20px;
-
+    gap: 20px;
   }
-
 
   .initiatives-hero .hero-scroll {
-
-    right:
-      18px;
-
-    bottom:
-      22px;
-
+    right: 18px;
+    bottom: 22px;
   }
 
 
-  /* ----------------------------------------------------------
-     Intro
-     ---------------------------------------------------------- */
+  /* Introduction */
 
   .initiative-intro-grid {
+    grid-template-columns: minmax(0, 1fr);
 
-    grid-template-columns:
-      1fr;
+    min-height: auto;
 
-    min-height:
-      auto;
+    gap: 22px;
 
-    gap:
-      22px;
-
-    padding:
-      30px 0;
-
+    padding: 30px 0;
   }
-
 
   .initiative-intro-number {
+    padding: 0;
 
-    padding:
-      0;
-
-    border:
-      0;
-
+    border: 0;
   }
-
 
   .initiative-intro-copy {
-
-    padding:
-      0;
-
+    padding: 0;
   }
-
 
   .initiative-intro-copy p {
-
-    font-size:
-      20px;
-
+    font-size: 20px;
   }
 
 
-  /* ----------------------------------------------------------
-     Main section
-     ---------------------------------------------------------- */
+  /* Explore our work */
 
   .initiative-grid-section {
-
-    padding:
-      75px 0;
-
+    padding: var(--section-space) 0;
   }
-
 
   .initiative-section-heading h2 {
+    font-size: clamp(2.6rem, 10vw, 4rem);
+  }
 
-    font-size:
-      clamp(2.8rem, 11vw, 4rem);
-
+  .initiative-section-heading > p {
+    font-size: 14px;
   }
 
 
-  /* ----------------------------------------------------------
-     Initiative cards
-     ---------------------------------------------------------- */
+  /* Initiative cards */
 
   .initiative-item-image {
-
-    height:
-      320px;
-
+    height: var(--card-image-height);
   }
 
-
-  .initiative-item-large
-  .initiative-item-image {
-
-    height:
-      340px;
-
+  .initiative-item-large .initiative-item-image {
+    height: 340px;
   }
 
-
-  .initiative-item-content {
-
-    padding:
-      25px;
-
+  .initiatives-page .initiative-item-content {
+    padding: var(--card-padding);
   }
 
-
+  .initiatives-page
   .initiative-item-large
   .initiative-item-content {
-
-    padding:
-      30px 25px 35px;
-
+    padding: 30px 25px 35px;
   }
 
-
-  .initiative-item-content h3 {
-
-    font-size:
-      32px;
-
+  .initiatives-page .initiative-item-content h3 {
+    font-size: 32px;
   }
 
-
+  .initiatives-page
   .initiative-item-large
   .initiative-item-content h3 {
+    font-size: 3rem;
+  }
 
-    font-size:
-      3rem;
-
+  .initiatives-page .initiative-item-content p {
+    font-size: 15px;
+    line-height: 1.75;
   }
 
 
-  .initiative-item-content p {
+  /* Tagline */
 
-    font-size:
-      13px;
+  .initiatives-page
+  .initiative-item-content
+  .initiative-post-tagline {
+    font-size: 17px;
+  }
 
+  .initiatives-page
+  .initiative-item-content
+  .initiative-collaboration {
+    font-size: 10px;
   }
 
 
-  /* ----------------------------------------------------------
-     Featured initiative
-     ---------------------------------------------------------- */
+  /* Social links */
 
-  .initiative-feature-image {
+  .initiative-social-links {
+    align-items: stretch;
+    flex-direction: column;
 
-    min-height:
-      340px;
+    gap: 10px;
+  }
 
+  .initiatives-page
+  .initiative-social-links
+  .initiative-item-link {
+    width: 100%;
+    min-height: 44px;
+
+    padding: 12px 16px;
   }
 
 
-  .initiative-feature-content {
+  /* Event information */
 
-    padding:
-      45px 25px;
+  .initiatives-page .initiative-event-details {
+    padding: 5px 15px;
+  }
 
+  .initiatives-page .initiative-event-details > div {
+    padding: 15px 0;
+  }
+
+  .initiative-event-details strong {
+    font-size: 14px;
+  }
+
+  .initiative-event-details small {
+    font-size: 12px;
   }
 
 
-  .initiative-feature-content h3 {
+  /* Featured Bengal 2047 */
 
-    font-size:
-      3.3rem;
+  .initiative-feature-section {
+    padding: var(--section-space) 0;
+  }
 
+  .initiatives-page .initiative-feature-image {
+    min-height: 340px;
+  }
+
+  .initiatives-page .initiative-feature-content {
+    padding: 45px 25px;
+  }
+
+  .initiatives-page .initiative-feature-content h3 {
+    font-size: 3.3rem;
+  }
+
+  .initiatives-page .initiative-meta {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 18px;
+  }
+
+  .initiatives-page .initiative-actions {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 18px;
   }
 
 
-  .initiative-meta {
+  /* Our approach */
 
-    grid-template-columns:
-      1fr;
-
-    gap:
-      18px;
-
+  .initiatives-page .impact-section {
+    padding: var(--section-space) 0;
   }
-
-
-  .initiative-actions {
-
-    align-items:
-      flex-start;
-
-    flex-direction:
-      column;
-
-    gap:
-      18px;
-
-  }
-
-
-  /* ----------------------------------------------------------
-     Approach
-     ---------------------------------------------------------- */
-
-  .impact-section {
-
-    padding:
-      75px 0;
-
-  }
-
 
   .approach-item {
+    grid-template-columns: 55px minmax(0, 1fr);
 
-    grid-template-columns:
-      55px 1fr;
+    gap: 20px;
 
-    gap:
-      20px;
-
-    min-height:
-      105px;
-
+    min-height: 105px;
   }
-
 
   .approach-item > span {
-
-    font-size:
-      24px;
-
+    font-size: 24px;
   }
-
 
   .approach-item h3 {
+    font-size: 24px;
+  }
 
-    font-size:
-      24px;
-
+  .approach-item p {
+    font-size: 14px;
   }
 
 
-  /* ----------------------------------------------------------
-     CTA
-     ---------------------------------------------------------- */
+  /* CTA */
 
   .initiative-cta {
-
-    padding:
-      60px 0;
-
+    padding: 60px 0;
   }
-
 
   .initiative-cta-inner {
-
-    padding:
-      40px 25px;
-
+    padding: 40px 25px;
   }
-
 
   .initiative-cta-inner h2 {
+    font-size: 2.8rem;
+  }
 
-    font-size:
-      2.8rem;
+  .initiative-cta-inner::after {
+    font-size: 240px;
+  }
 
+  .initiative-cta-inner .btn {
+    max-width: 100%;
+
+    white-space: normal;
   }
 
 
-  .initiative-cta-inner::after {
+  /* Anchor alignment */
 
-    font-size:
-      240px;
-
+  .initiatives-page #initiative-grid,
+  .initiatives-page #nrisingha-yajna,
+  .initiatives-page #janashakti-expo,
+  .initiatives-page #green-roots,
+  .initiatives-page #featured-initiative,
+  .initiatives-page #our-approach,
+  .initiatives-page #get-involved {
+    scroll-margin-top: 85px;
   }
 
 }
 
 
 /* ============================================================
-   29. SMALL MOBILE
+   38. RESPONSIVE — SMALL MOBILE
    ============================================================ */
 
 @media (max-width: 480px) {
 
-
-  .initiatives-hero .display-title {
-
-    font-size:
-      3rem;
-
+  .initiatives-page {
+    --card-padding: 22px;
+    --card-image-height: 280px;
+    --section-space: 65px;
+    --card-gap: 20px;
   }
 
+
+  /* Hero */
+
+  .initiatives-page
+  .initiatives-hero
+  .display-title {
+    font-size: clamp(2.5rem, 11vw, 3.5rem);
+
+    overflow-wrap: break-word;
+  }
 
   .initiatives-hero .hero-copy {
-
-    font-size:
-      14px;
-
+    font-size: 14px;
   }
 
+  .initiatives-hero .hero-scroll {
+    display: none;
+  }
+
+  .initiatives-hero .hero-actions {
+    gap: 16px;
+  }
+
+
+  /* Introduction */
 
   .initiative-intro-copy p {
-
-    font-size:
-      19px;
-
+    font-size: 19px;
   }
 
+
+  /* Initiative images */
 
   .initiative-item-image {
+    height: var(--card-image-height);
+  }
 
-    height:
-      280px;
-
+  .initiative-item-large .initiative-item-image {
+    height: 300px;
   }
 
 
-  .initiative-item-large
-  .initiative-item-image {
+  /* Initiative titles */
 
-    height:
-      300px;
-
+  .initiatives-page .initiative-item-content h3 {
+    font-size: 29px;
   }
 
-
-  .initiative-item-content h3 {
-
-    font-size:
-      29px;
-
-  }
-
-
+  .initiatives-page
   .initiative-item-large
   .initiative-item-content h3 {
-
-    font-size:
-      2.7rem;
-
+    font-size: clamp(2.2rem, 9vw, 3rem);
   }
 
+  .initiatives-page
+  .initiative-item-large
+  .initiative-item-content {
+    padding: 28px 22px;
+  }
+
+
+  /* Image arrow */
 
   .initiative-item-arrow {
+    width: 42px;
+    height: 42px;
 
-    width:
-      42px;
-
-    height:
-      42px;
-
-    right:
-      18px;
-
-    bottom:
-      18px;
-
+    right: 18px;
+    bottom: 18px;
   }
 
 
-  .initiative-feature-image {
+  /* Image labels */
 
-    min-height:
-      280px;
+  .initiative-item-label {
+    top: 16px;
+    right: 16px;
 
+    max-width: 76%;
+
+    padding: 8px 10px;
+
+    font-size: 8px;
+    letter-spacing: 0.06em;
   }
 
+  .initiative-item-number {
+    top: 20px;
+    left: 18px;
+  }
+
+
+  /* Event information */
+
+  .initiative-event-details span {
+    font-size: 10px;
+  }
+
+  .initiative-event-details strong {
+    font-size: 13px;
+  }
+
+  .initiative-event-details small {
+    font-size: 12px;
+  }
+
+
+  /* Featured Bengal 2047 */
+
+  .initiatives-page .initiative-feature-image {
+    min-height: 280px;
+  }
 
   .initiative-image-label {
-
-    top:
-      18px;
-
-    left:
-      18px;
-
+    top: 18px;
+    left: 18px;
   }
-
 
   .initiative-image-label span {
+    min-height: 27px;
 
-    min-height:
-      27px;
+    padding: 0 9px;
 
-    padding:
-      0 9px;
-
-    font-size:
-      8px;
-
+    font-size: 9px;
   }
 
-
-  .initiative-feature-content {
-
-    padding:
-      38px 22px;
-
+  .initiatives-page .initiative-feature-content {
+    padding: 38px 22px;
   }
 
-
-  .initiative-feature-content h3 {
-
-    font-size:
-      2.8rem;
-
+  .initiatives-page .initiative-feature-content h3 {
+    font-size: clamp(2.4rem, 10vw, 3.3rem);
   }
 
-
-  .initiative-description {
-
-    font-size:
-      13px;
-
+  .initiatives-page .initiative-description {
+    font-size: 14px;
   }
 
-
-  .initiative-meta {
-
-    margin-bottom:
-      28px;
-
+  .initiatives-page .initiative-meta {
+    margin-bottom: 28px;
   }
-
 
   .initiative-meta strong {
-
-    font-size:
-      11px;
-
+    font-size: 13px;
   }
 
+
+  /* Our approach */
 
   .approach-item {
+    grid-template-columns: 45px minmax(0, 1fr);
 
-    grid-template-columns:
-      45px 1fr;
-
+    gap: 15px;
   }
-
 
   .approach-item h3 {
-
-    font-size:
-      22px;
-
+    font-size: 22px;
   }
-
 
   .approach-item p {
-
-    font-size:
-      12px;
-
+    font-size: 13px;
   }
 
+
+  /* CTA */
 
   .initiative-cta-inner {
-
-    padding:
-      32px 22px;
-
+    padding: 32px 22px;
   }
 
-
   .initiative-cta-inner h2 {
+    font-size: clamp(2rem, 9vw, 2.55rem);
+  }
 
-    font-size:
-      2.55rem;
+  .initiative-cta-inner .btn {
+    width: 100%;
 
+    justify-content: center;
   }
 
 }
 
 
 /* ============================================================
-   30. ACCESSIBILITY
+   39. RESPONSIVE — EXTRA SMALL DEVICES
+   ============================================================ */
+
+@media (max-width: 360px) {
+
+  .initiatives-page {
+    --card-padding: 18px;
+    --card-image-height: 240px;
+    --section-space: 55px;
+  }
+
+  .initiatives-page
+  .initiatives-hero
+  .display-title {
+    font-size: 2.3rem;
+  }
+
+  .initiative-section-heading h2 {
+    font-size: 2.3rem;
+  }
+
+  .initiative-item-large .initiative-item-image {
+    height: 260px;
+  }
+
+  .initiatives-page
+  .initiative-item-large
+  .initiative-item-content {
+    padding: 25px 18px;
+  }
+
+  .initiatives-page .initiative-item-content h3 {
+    font-size: 27px;
+  }
+
+  .initiatives-page
+  .initiative-item-large
+  .initiative-item-content h3 {
+    font-size: 2.1rem;
+  }
+
+  .initiatives-page .initiative-feature-image {
+    min-height: 240px;
+  }
+
+  .initiatives-page .initiative-feature-content {
+    padding: 30px 18px;
+  }
+
+  .initiatives-page .initiative-feature-content h3 {
+    font-size: 2.25rem;
+  }
+
+  .initiative-cta-inner {
+    padding: 28px 18px;
+  }
+
+}
+
+
+/* ============================================================
+   40. KEYBOARD ACCESSIBILITY
    ============================================================ */
 
 .initiatives-page a:focus-visible,
-.initiatives-page button:focus-visible {
+.initiatives-page button:focus-visible,
+.initiatives-page input:focus-visible,
+.initiatives-page textarea:focus-visible {
+  outline: 3px solid var(--bwa-orange-dark);
+  outline-offset: 3px;
+}
 
-  outline:
-    2px solid
-    var(--bwa-orange);
+.initiatives-page a.initiative-item-image:focus-visible {
+  outline-offset: -4px;
+}
 
-  outline-offset:
-    4px;
+.initiatives-page .hero a:focus-visible,
+.initiatives-page .initiative-feature a:focus-visible,
+.initiatives-page .initiative-cta a:focus-visible,
+.initiatives-page .site-footer a:focus-visible {
+  outline-color: var(--bwa-orange-light);
+}
+
+
+/* ============================================================
+   41. TOUCHSCREEN OPTIMISATION
+   ============================================================ */
+
+@media (hover: none), (pointer: coarse) {
+
+  .initiatives-page .initiative-item:hover,
+  .initiatives-page .initiative-item.reveal.is-visible:hover,
+  .initiatives-page .initiative-item.reveal.visible:hover {
+    transform: none;
+
+    box-shadow: none;
+  }
+
+  .initiative-item:hover .initiative-item-image img,
+  .initiative-feature:hover .initiative-feature-image {
+    transform: none;
+  }
+
+  .initiative-item:hover .initiative-item-arrow {
+    transform: none;
+  }
+
+  .approach-item:hover {
+    padding-left: 0;
+
+    background: transparent;
+  }
 
 }
 
 
 /* ============================================================
-   31. REDUCED MOTION
+   42. REDUCED MOTION ACCESSIBILITY
    ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
@@ -2687,19 +2712,47 @@
   .initiatives-page *,
   .initiatives-page *::before,
   .initiatives-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
 
-    animation-duration:
-      0.01ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
 
-    animation-iteration-count:
-      1 !important;
+    scroll-behavior: auto !important;
+  }
 
-    scroll-behavior:
-      auto !important;
+  .initiatives-page .reveal,
+  .initiatives-page .reveal.is-visible,
+  .initiatives-page .reveal.visible {
+    opacity: 1;
 
-    transition-duration:
-      0.01ms !important;
+    transform: none !important;
+  }
 
+  .initiatives-page .initiative-item:hover,
+  .initiatives-page .initiative-item:hover img,
+  .initiatives-page .initiative-item:hover .initiative-item-arrow,
+  .initiatives-page .initiative-feature:hover .initiative-feature-image {
+    transform: none !important;
+  }
+
+  .initiatives-page .approach-item:hover {
+    padding-left: 0;
   }
 
 }
+
+
+/* ============================================================
+   END OF INITIATIVES.CSS
+
+   BOICHITRO WELFARE ASSOCIATION
+   OFFICIAL WEBSITE — 2026
+
+   Custom Website Development & Maintenance
+   FrostyFalcon
+
+   Developer Profile:
+   https://www.linkedin.com/in/gourab-karmakar-629895323/
+
+   ============================================================ */

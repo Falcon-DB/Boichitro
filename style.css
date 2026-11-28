@@ -1,10 +1,9 @@
 /*
-============================================================
-BOICHITRO WELFARE ASSOCIATION
-Main Website Stylesheet
-============================================================
-*/
-
+ * BOICHITRO WELFARE ASSOCIATION | Main website stylesheet
+ * Custom website design and development: FrostyFalcon
+ * Developer profile: https://www.linkedin.com/in/gourab-karmakar-629895323/
+ * Shared by index.html and initiatives.html; load before page-specific CSS.
+ */
 
 /* =========================================================
    01. DESIGN VARIABLES
@@ -27,7 +26,7 @@ Main Website Stylesheet
   --bwa-black: #111111;
 
   --bwa-text: #626762;
-  --bwa-muted: #858985;
+  --bwa-muted: #646d66;
   --bwa-border: rgba(24, 60, 43, 0.12);
 
   /* Typography */
@@ -58,7 +57,6 @@ Main Website Stylesheet
 
 }
 
-
 /* =========================================================
    02. RESET
 ========================================================= */
@@ -69,11 +67,9 @@ Main Website Stylesheet
   box-sizing: border-box;
 }
 
-
 html {
   scroll-behavior: smooth;
 }
-
 
 body {
 
@@ -99,7 +95,6 @@ body {
 
 }
 
-
 body,
 button,
 input,
@@ -107,7 +102,6 @@ textarea,
 select {
   font-family: var(--body-font);
 }
-
 
 img {
 
@@ -118,7 +112,6 @@ img {
   display: block;
 
 }
-
 
 a {
 
@@ -134,23 +127,20 @@ a {
 
 }
 
-
 button,
 input,
 textarea,
 select {
 
-  outline: none;
+  outline-offset: 3px;
 
 }
-
 
 button {
 
   cursor: pointer;
 
 }
-
 
 /* =========================================================
    03. TYPOGRAPHY
@@ -175,31 +165,25 @@ h6 {
 
 }
 
-
 h1 {
   font-size: clamp(3rem, 7vw, 7rem);
 }
-
 
 h2 {
   font-size: clamp(2.5rem, 5vw, 4.5rem);
 }
 
-
 h3 {
   font-size: clamp(1.5rem, 2.5vw, 2.2rem);
 }
-
 
 h4 {
   font-size: 1.5rem;
 }
 
-
 p {
   margin-top: 0;
 }
-
 
 em {
   color: var(--bwa-orange);
@@ -207,11 +191,9 @@ em {
   font-style: italic;
 }
 
-
 strong {
   font-weight: 700;
 }
-
 
 /* =========================================================
    04. CONTAINER
@@ -233,7 +215,6 @@ strong {
 
 }
 
-
 .container-fluid {
 
   width: 100%;
@@ -250,7 +231,6 @@ strong {
 
 }
 
-
 /* =========================================================
    05. COMMON SECTION
 ========================================================= */
@@ -264,7 +244,6 @@ strong {
   padding-bottom: var(--section-padding);
 
 }
-
 
 .section-heading-row {
 
@@ -280,7 +259,6 @@ strong {
 
 }
 
-
 .section-intro {
 
   max-width: 470px;
@@ -295,7 +273,6 @@ strong {
 
 }
 
-
 .section-title {
 
   max-width: 750px;
@@ -306,7 +283,6 @@ strong {
 
 }
 
-
 .lead-copy {
 
   font-size: 19px;
@@ -316,7 +292,6 @@ strong {
   color: var(--bwa-green);
 
 }
-
 
 .eyebrow {
 
@@ -338,20 +313,17 @@ strong {
 
 }
 
-
 .eyebrow.dark {
 
   color: var(--bwa-orange-dark);
 
 }
 
-
 .eyebrow.light {
 
   color: var(--bwa-orange-light);
 
 }
-
 
 /* =========================================================
    06. NAVIGATION
@@ -380,7 +352,6 @@ strong {
 
 }
 
-
 .site-nav.scrolled {
 
   padding: 11px 0;
@@ -394,96 +365,107 @@ strong {
 
 }
 
-
 .site-nav .navbar-brand {
 
   margin-right: 30px;
 
 }
 
-
 /* Brand */
+/* =========================================================
+   BRAND — BOICHITRO LOGO
+========================================================= */
 
 .brand {
-
   display: inline-flex;
-
   align-items: center;
-
-  gap: 11px;
-
+  justify-content: flex-start;
+  gap: 12px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
+/* Circular logo container */
 
 .brand-mark {
-
-  width: 43px;
-
-  height: 43px;
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
 
   display: flex;
-
   align-items: center;
-
   justify-content: center;
 
   flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+
+  border-radius: 50%;
+  overflow: hidden;
+
+  background: var(--bwa-white);
+  border: 1px solid var(--bwa-border);
+
+  padding: 0;
+  margin: 0;
+
+  box-shadow: none;
+}
+
+/* Logo image */
+
+.brand-mark img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+  object-position: center;
 
   border-radius: 50%;
 
-  background: var(--bwa-orange);
+  padding: 3px;
+  margin: 0;
 
-  color: var(--bwa-white);
-
-  font-family: var(--heading-font);
-
-  font-size: 23px;
-
-  font-weight: 600;
-
+  image-rendering: auto;
 }
 
+/* Organisation name */
 
 .brand-text {
-
   display: flex;
-
   flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
 
   line-height: 1.05;
-
 }
 
-
 .brand-text strong {
-
   color: var(--bwa-green);
 
   font-family: var(--heading-font);
-
   font-size: 23px;
-
   font-weight: 600;
 
+  line-height: 1.1;
 }
 
-
 .brand-text small {
-
-  margin-top: 3px;
+  margin-top: 4px;
 
   color: var(--bwa-muted);
 
+  font-family: var(--body-font);
   font-size: 8px;
-
   font-weight: 700;
 
   letter-spacing: 0.13em;
-
   text-transform: uppercase;
-
 }
-
 
 /* Navbar links */
 
@@ -502,7 +484,6 @@ strong {
   letter-spacing: 0.04em;
 
 }
-
 
 .site-nav .nav-link::after {
 
@@ -528,7 +509,6 @@ strong {
 
 }
 
-
 .site-nav .nav-link:hover::after,
 .site-nav .nav-link.active::after {
 
@@ -537,7 +517,6 @@ strong {
   transform-origin: left;
 
 }
-
 
 /* Mobile toggle */
 
@@ -557,13 +536,11 @@ strong {
 
 }
 
-
 .navbar-toggler:focus {
 
   box-shadow: none;
 
 }
-
 
 .navbar-toggler span {
 
@@ -578,7 +555,6 @@ strong {
   background: var(--bwa-white);
 
 }
-
 
 /* =========================================================
    07. BUTTONS
@@ -619,7 +595,6 @@ strong {
 
 }
 
-
 .btn-bwa:hover {
 
   border-color: var(--bwa-green);
@@ -631,7 +606,6 @@ strong {
   transform: translateY(-2px);
 
 }
-
 
 .btn-light-custom {
 
@@ -661,7 +635,6 @@ strong {
 
 }
 
-
 .btn-light-custom:hover {
 
   background: var(--bwa-orange);
@@ -673,7 +646,6 @@ strong {
   transform: translateY(-2px);
 
 }
-
 
 /* =========================================================
    08. TEXT LINKS
@@ -697,7 +669,6 @@ strong {
 
 }
 
-
 .text-link span {
 
   display: inline-block;
@@ -706,13 +677,11 @@ strong {
 
 }
 
-
 .text-link:hover span {
 
   transform: translateX(5px);
 
 }
-
 
 .text-link.dark-link {
 
@@ -720,13 +689,11 @@ strong {
 
 }
 
-
 .text-link.light {
 
   color: var(--bwa-white);
 
 }
-
 
 /* =========================================================
    09. HERO
@@ -746,7 +713,6 @@ strong {
 
 }
 
-
 .hero-bg {
 
   position: absolute;
@@ -761,14 +727,12 @@ strong {
 
 }
 
-
 .hero-bg-one {
 
   background-image:
     url("images/banner-large-image.jpg");
 
 }
-
 
 .hero-overlay {
 
@@ -786,7 +750,6 @@ strong {
 
 }
 
-
 .hero-content {
 
   position: relative;
@@ -795,13 +758,11 @@ strong {
 
 }
 
-
 .hero .eyebrow {
 
   color: var(--bwa-orange-light);
 
 }
-
 
 .display-title {
 
@@ -823,13 +784,11 @@ strong {
 
 }
 
-
 .display-title em {
 
   color: var(--bwa-orange-light);
 
 }
-
 
 .hero-copy {
 
@@ -845,7 +804,6 @@ strong {
 
 }
 
-
 .hero-actions {
 
   display: flex;
@@ -857,7 +815,6 @@ strong {
   gap: 28px;
 
 }
-
 
 .hero-scroll {
 
@@ -887,7 +844,6 @@ strong {
 
 }
 
-
 .hero-scroll span {
 
   width: 1px;
@@ -897,7 +853,6 @@ strong {
   background: var(--bwa-orange);
 
 }
-
 
 /* =========================================================
    10. QUICK FACTS
@@ -912,7 +867,6 @@ strong {
   background: var(--bwa-green);
 
 }
-
 
 .fact {
 
@@ -935,13 +889,11 @@ strong {
 
 }
 
-
 .fact:last-child {
 
   border-right: 0;
 
 }
-
 
 .fact strong {
 
@@ -958,7 +910,6 @@ strong {
   line-height: 1;
 
 }
-
 
 .fact span {
 
@@ -978,7 +929,6 @@ strong {
 
 }
 
-
 /* =========================================================
    11. ABOUT
 ========================================================= */
@@ -989,7 +939,6 @@ strong {
 
 }
 
-
 .image-frame {
 
   position: relative;
@@ -998,13 +947,11 @@ strong {
 
 }
 
-
 .about-image {
 
   min-height: 590px;
 
 }
-
 
 .about-image img {
 
@@ -1015,7 +962,6 @@ strong {
   object-fit: cover;
 
 }
-
 
 .image-note {
 
@@ -1049,7 +995,6 @@ strong {
   overflow: hidden;
 }
 
-
 /* ---------------------------------------------------------
    PROGRAMME GRID
 --------------------------------------------------------- */
@@ -1059,7 +1004,6 @@ strong {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
-
 
 /* ---------------------------------------------------------
    PROGRAMME CARD
@@ -1089,7 +1033,6 @@ strong {
     border-color var(--transition);
 }
 
-
 /* ---------------------------------------------------------
    CARD TOP ACCENT
 --------------------------------------------------------- */
@@ -1113,7 +1056,6 @@ strong {
   transition: transform 0.45s ease;
 }
 
-
 /* ---------------------------------------------------------
    CARD HOVER
 --------------------------------------------------------- */
@@ -1130,7 +1072,6 @@ strong {
 .programme-card:hover::after {
   transform: scaleX(1);
 }
-
 
 /* ---------------------------------------------------------
    CARD NUMBER
@@ -1152,7 +1093,6 @@ strong {
   line-height: 1;
 }
 
-
 /* ---------------------------------------------------------
    PROGRAMME CONTENT
 --------------------------------------------------------- */
@@ -1164,7 +1104,6 @@ strong {
   margin-top: auto;
   padding-top: 35px;
 }
-
 
 /* ---------------------------------------------------------
    PROGRAMME ICON
@@ -1203,7 +1142,6 @@ strong {
     transform var(--transition);
 }
 
-
 /* ---------------------------------------------------------
    ICON HOVER
 --------------------------------------------------------- */
@@ -1214,7 +1152,6 @@ strong {
 
   transform: translateY(-2px);
 }
-
 
 /* ---------------------------------------------------------
    PROGRAMME TITLE
@@ -1237,7 +1174,6 @@ strong {
   transition: color var(--transition);
 }
 
-
 /* ---------------------------------------------------------
    PROGRAMME DESCRIPTION
 --------------------------------------------------------- */
@@ -1255,7 +1191,6 @@ strong {
 
   line-height: 1.7;
 }
-
 
 /* ---------------------------------------------------------
    PROGRAMME LINK
@@ -1287,7 +1222,6 @@ strong {
     gap var(--transition);
 }
 
-
 /* ---------------------------------------------------------
    LINK ARROW
 --------------------------------------------------------- */
@@ -1298,7 +1232,6 @@ strong {
   gap: 11px;
 }
 
-
 /* =========================================================
    SPORTS — PRIMARY GREEN CARD
 ========================================================= */
@@ -1308,7 +1241,6 @@ strong {
 
   border-color: var(--bwa-green);
 }
-
 
 /* White content */
 
@@ -1325,14 +1257,12 @@ strong {
   color: var(--bwa-orange-light);
 }
 
-
 /* Number */
 
 .programme-card-large .programme-no {
   color:
     rgba(255, 255, 255, 0.58);
 }
-
 
 /* Icon */
 
@@ -1345,7 +1275,6 @@ strong {
 
   color: var(--bwa-orange-light);
 }
-
 
 /* Hover */
 
@@ -1365,7 +1294,6 @@ strong {
   color: var(--bwa-white);
 }
 
-
 /* =========================================================
    HEALTH — ORANGE ACCENT CARD
 ========================================================= */
@@ -1375,7 +1303,6 @@ strong {
 
   border-color: var(--bwa-orange);
 }
-
 
 /* Content */
 
@@ -1392,14 +1319,12 @@ strong {
   color: var(--bwa-white);
 }
 
-
 /* Number */
 
 .programme-card.accent-card .programme-no {
   color:
     rgba(255, 255, 255, 0.68);
 }
-
 
 /* Icon */
 
@@ -1412,7 +1337,6 @@ strong {
 
   color: var(--bwa-white);
 }
-
 
 /* Hover */
 
@@ -1430,7 +1354,6 @@ strong {
   color: var(--bwa-orange);
 }
 
-
 /* =========================================================
    WOMEN EMPOWERMENT
 ========================================================= */
@@ -1442,14 +1365,12 @@ strong {
     rgba(230, 126, 34, 0.16);
 }
 
-
 /* Number */
 
 .programme-card.programme-women
 .programme-no {
   color: var(--bwa-orange);
 }
-
 
 /* Icon */
 
@@ -1463,7 +1384,6 @@ strong {
 
   color: var(--bwa-orange);
 }
-
 
 /* Content */
 
@@ -1479,7 +1399,6 @@ strong {
   color: var(--bwa-green);
 }
 
-
 /* Hover */
 
 .programme-card.programme-women:hover {
@@ -1489,7 +1408,6 @@ strong {
     rgba(230, 126, 34, 0.25);
 }
 
-
 /* =========================================================
    ENTREPRENEURSHIP
 ========================================================= */
@@ -1497,7 +1415,6 @@ strong {
 .programme-card-wide {
   background: var(--bwa-white);
 }
-
 
 /* =========================================================
    REMOVE OLD GRID SPANS
@@ -1510,7 +1427,6 @@ strong {
 .programme-card-wide {
   grid-column: span 1;
 }
-
 
 /* =========================================================
    TABLET
@@ -1525,20 +1441,17 @@ strong {
     gap: 16px;
   }
 
-
   .programme-card {
     min-height: 330px;
 
     padding: 30px 28px;
   }
 
-
   .programme-card h3 {
     font-size: 28px;
   }
 
 }
-
 
 /* =========================================================
    MOBILE
@@ -1552,18 +1465,15 @@ strong {
     gap: 14px;
   }
 
-
   .programme-card {
     min-height: 310px;
 
     padding: 30px 26px;
   }
 
-
   .programme-card h3 {
     font-size: 28px;
   }
-
 
   .programme-card p {
     max-width: 100%;
@@ -1572,7 +1482,6 @@ strong {
   }
 
 }
-
 
 /* =========================================================
    SMALL MOBILE
@@ -1586,11 +1495,9 @@ strong {
     padding: 26px 22px;
   }
 
-
   .programme-card h3 {
     font-size: 26px;
   }
-
 
   .programme-icon {
     width: 40px;
@@ -1602,7 +1509,6 @@ strong {
   }
 
 }
-
 
 /* =========================================================
    13. TEAM
@@ -1616,7 +1522,6 @@ strong {
 
 }
 
-
 .boichitro-section-heading {
 
   max-width: 720px;
@@ -1624,7 +1529,6 @@ strong {
   margin: 0 auto 55px;
 
 }
-
 
 .boichitro-eyebrow {
 
@@ -1644,7 +1548,6 @@ strong {
 
 }
 
-
 .boichitro-team-title {
 
   margin-bottom: 18px;
@@ -1661,7 +1564,6 @@ strong {
 
 }
 
-
 .boichitro-team-intro {
 
   max-width: 620px;
@@ -1675,7 +1577,6 @@ strong {
   line-height: 1.7;
 
 }
-
 
 /* Team card */
 
@@ -1696,7 +1597,6 @@ strong {
 
 }
 
-
 .boichitro-team-card:hover {
 
   transform: translateY(-8px);
@@ -1704,7 +1604,6 @@ strong {
   box-shadow: var(--shadow-medium);
 
 }
-
 
 /* Team image */
 
@@ -1722,7 +1621,6 @@ strong {
 
 }
 
-
 .boichitro-team-image img {
 
   width: 100%;
@@ -1736,14 +1634,12 @@ strong {
 
 }
 
-
 .boichitro-team-card:hover
 .boichitro-team-image img {
 
   transform: scale(1.06);
 
 }
-
 
 /* Team overlay */
 
@@ -1776,14 +1672,12 @@ strong {
 
 }
 
-
 .boichitro-team-card:hover
 .boichitro-team-overlay {
 
   opacity: 1;
 
 }
-
 
 /* Social icons */
 
@@ -1794,7 +1688,6 @@ strong {
   gap: 9px;
 
 }
-
 
 .boichitro-team-social a {
 
@@ -1820,7 +1713,6 @@ strong {
 
 }
 
-
 .boichitro-team-social a:hover {
 
   background: var(--bwa-white);
@@ -1831,7 +1723,6 @@ strong {
 
 }
 
-
 /* Team information */
 
 .boichitro-team-info {
@@ -1839,7 +1730,6 @@ strong {
   padding: 24px 24px 27px;
 
 }
-
 
 .boichitro-team-info h3 {
 
@@ -1854,7 +1744,6 @@ strong {
   line-height: 1.2;
 
 }
-
 
 .boichitro-team-info span {
 
@@ -1882,7 +1771,6 @@ strong {
   background: var(--bwa-white);
   overflow: hidden;
 }
-
 
 /* ---------------------------------------------------------
    SECTION HEADER
@@ -1934,7 +1822,6 @@ strong {
   text-transform: uppercase;
 }
 
-
 /* ---------------------------------------------------------
    FEATURED INITIATIVE
 --------------------------------------------------------- */
@@ -1946,7 +1833,6 @@ strong {
   background: var(--bwa-green);
   overflow: hidden;
 }
-
 
 /* ---------------------------------------------------------
    FEATURE IMAGE
@@ -1960,14 +1846,13 @@ strong {
       rgba(16, 41, 30, 0.12),
       rgba(16, 41, 30, 0.25)
     ),
-    url("../images/banner-large-image2.jpg") center / cover no-repeat;
+    url("images/banner-large-image3.jpg") center / cover no-repeat;
   transition: transform 0.7s ease;
 }
 
 .initiative-feature:hover .initiative-feature-image {
   transform: scale(1.015);
 }
-
 
 /* ---------------------------------------------------------
    IMAGE LABEL
@@ -1998,7 +1883,6 @@ strong {
   backdrop-filter: blur(5px);
 }
 
-
 /* ---------------------------------------------------------
    FEATURE CONTENT
 --------------------------------------------------------- */
@@ -2014,7 +1898,6 @@ strong {
   margin-bottom: 18px;
   color: var(--bwa-orange-light);
 }
-
 
 /* ---------------------------------------------------------
    FEATURE TITLE
@@ -2037,7 +1920,6 @@ strong {
   font-weight: 400;
 }
 
-
 /* ---------------------------------------------------------
    TAGLINE
 --------------------------------------------------------- */
@@ -2051,7 +1933,6 @@ strong {
   text-transform: uppercase;
 }
 
-
 /* ---------------------------------------------------------
    DESCRIPTION
 --------------------------------------------------------- */
@@ -2064,7 +1945,6 @@ strong {
   font-size: 15px;
   line-height: 1.75;
 }
-
 
 /* ---------------------------------------------------------
    EVENT DETAILS
@@ -2086,7 +1966,8 @@ strong {
   gap: 8px;
 }
 
-.initiative-meta small {
+.initiative-meta small,
+.initiative-meta > div > span {
   color: rgba(255, 255, 255, 0.45);
   font-size: 9px;
   font-weight: 700;
@@ -2101,7 +1982,6 @@ strong {
   font-weight: 500;
   line-height: 1.5;
 }
-
 
 /* ---------------------------------------------------------
    ACTIONS
@@ -2140,7 +2020,6 @@ strong {
   color: var(--bwa-orange-light);
 }
 
-
 /* =========================================================
    INITIATIVE PORTFOLIO TRANSITION
 ========================================================= */
@@ -2163,7 +2042,6 @@ strong {
     box-shadow var(--transition);
 }
 
-
 /* Orange edge */
 
 .initiatives-footer::before {
@@ -2175,7 +2053,6 @@ strong {
   height: 100%;
   background: var(--bwa-orange);
 }
-
 
 /* Decorative number */
 
@@ -2191,7 +2068,6 @@ strong {
   line-height: 1;
   pointer-events: none;
 }
-
 
 /* Footer label */
 
@@ -2224,7 +2100,6 @@ strong {
   line-height: 1.15;
 }
 
-
 /* Footer message */
 
 .initiatives-footer-copy {
@@ -2245,7 +2120,6 @@ strong {
   color: var(--bwa-green);
   font-weight: 700;
 }
-
 
 /* Footer button */
 
@@ -2298,7 +2172,6 @@ strong {
   border-color: rgba(24, 60, 43, 0.18);
   box-shadow: 0 14px 35px rgba(24, 60, 43, 0.06);
 }
-
 
 /* =========================================================
    TABLET
@@ -2354,7 +2227,6 @@ strong {
     font-size: 75px;
   }
 }
-
 
 /* =========================================================
    MOBILE
@@ -2437,7 +2309,6 @@ strong {
     font-size: 65px;
   }
 }
-
 
 /* =========================================================
    SMALL MOBILE
@@ -2523,14 +2394,12 @@ strong {
 
 }
 
-
 .approach-list {
 
   border-top:
     1px solid var(--bwa-border);
 
 }
-
 
 .approach-item {
 
@@ -2547,7 +2416,6 @@ strong {
 
 }
 
-
 .approach-item > span {
 
   color: var(--bwa-orange);
@@ -2557,7 +2425,6 @@ strong {
   font-size: 25px;
 
 }
-
 
 .approach-item h3 {
 
@@ -2569,7 +2436,6 @@ strong {
 
 }
 
-
 .approach-item p {
 
   max-width: 650px;
@@ -2579,7 +2445,6 @@ strong {
   color: var(--bwa-muted);
 
 }
-
 
 /* =========================================================
    16. GALLERY
@@ -2591,13 +2456,11 @@ strong {
 
 }
 
-
 .community-swiper {
 
   padding-bottom: 45px;
 
 }
-
 
 .gallery-card {
 
@@ -2608,7 +2471,6 @@ strong {
   overflow: hidden;
 
 }
-
 
 .gallery-card::after {
 
@@ -2627,7 +2489,6 @@ strong {
 
 }
 
-
 .gallery-card img {
 
   width: 100%;
@@ -2641,13 +2502,11 @@ strong {
 
 }
 
-
 .gallery-card:hover img {
 
   transform: scale(1.06);
 
 }
-
 
 .gallery-card span {
 
@@ -2671,7 +2530,6 @@ strong {
 
 }
 
-
 /* Swiper dots */
 
 .community-swiper
@@ -2680,7 +2538,6 @@ strong {
   bottom: 0;
 
 }
-
 
 .community-swiper
 .swiper-pagination-bullet {
@@ -2697,7 +2554,6 @@ strong {
 
 }
 
-
 .community-swiper
 .swiper-pagination-bullet-active {
 
@@ -2706,7 +2562,6 @@ strong {
   opacity: 1;
 
 }
-
 
 /* =========================================================
    17. SUPPORT / CTA
@@ -2719,7 +2574,6 @@ strong {
   background: var(--bwa-white);
 
 }
-
 
 .support-box {
 
@@ -2741,7 +2595,6 @@ strong {
 
 }
 
-
 .support-box::after {
 
   content: "B";
@@ -2762,7 +2615,6 @@ strong {
 
 }
 
-
 .support-box > div {
 
   position: relative;
@@ -2770,7 +2622,6 @@ strong {
   z-index: 1;
 
 }
-
 
 .support-box h2 {
 
@@ -2784,13 +2635,11 @@ strong {
 
 }
 
-
 .support-box h2 em {
 
   color: var(--bwa-orange-light);
 
 }
-
 
 .support-box p:not(.eyebrow) {
 
@@ -2801,7 +2650,6 @@ strong {
   color: rgba(255, 255, 255, 0.72);
 
 }
-
 
 .support-actions {
 
@@ -2817,7 +2665,6 @@ strong {
 
 }
 
-
 /* =========================================================
    18. CONTACT
 ========================================================= */
@@ -2827,7 +2674,6 @@ strong {
   background: var(--bwa-cream);
 
 }
-
 
 .contact-details {
 
@@ -2841,7 +2687,6 @@ strong {
 
 }
 
-
 .contact-details a {
 
   color: var(--bwa-green);
@@ -2852,13 +2697,11 @@ strong {
 
 }
 
-
 .contact-details a:hover {
 
   color: var(--bwa-orange);
 
 }
-
 
 .contact-details span {
 
@@ -2867,7 +2710,6 @@ strong {
   font-size: 14px;
 
 }
-
 
 /* Contact form */
 
@@ -2880,7 +2722,6 @@ strong {
   box-shadow: var(--shadow-soft);
 
 }
-
 
 .contact-form label {
 
@@ -2899,7 +2740,6 @@ strong {
   text-transform: uppercase;
 
 }
-
 
 .contact-form input,
 .contact-form textarea,
@@ -2927,14 +2767,12 @@ strong {
 
 }
 
-
 .contact-form input::placeholder,
 .contact-form textarea::placeholder {
 
   color: #a3a6a3;
 
 }
-
 
 .contact-form input:focus,
 .contact-form textarea:focus,
@@ -2946,20 +2784,17 @@ strong {
 
 }
 
-
 .contact-form textarea {
 
   resize: vertical;
 
 }
 
-
 .contact-form select {
 
   cursor: pointer;
 
 }
-
 
 .form-note {
 
@@ -2968,7 +2803,6 @@ strong {
   font-size: 12px;
 
 }
-
 
 /* =========================================================
    19. FOOTER
@@ -2985,7 +2819,6 @@ strong {
   overflow: hidden;
 }
 
-
 /* ---------------------------------------------------------
    TOP ACCENT
 --------------------------------------------------------- */
@@ -3000,7 +2833,6 @@ strong {
   background: var(--bwa-orange);
 }
 
-
 /* =========================================================
    FOOTER MAIN
 ========================================================= */
@@ -3012,7 +2844,6 @@ strong {
   padding-bottom: 38px;
 }
 
-
 /* =========================================================
    BRAND
 ========================================================= */
@@ -3021,7 +2852,6 @@ strong {
   max-width: 360px;
 }
 
-
 .footer-logo {
   display: inline-flex;
   align-items: center;
@@ -3029,7 +2859,6 @@ strong {
   color: var(--bwa-white);
   text-decoration: none;
 }
-
 
 .footer-logo-mark {
   width: 52px;
@@ -3046,13 +2875,11 @@ strong {
   line-height: 1;
 }
 
-
 .footer-logo-text {
   display: flex;
   flex-direction: column;
   gap: 3px;
 }
-
 
 .footer-logo-text strong {
   color: var(--bwa-white);
@@ -3062,14 +2889,12 @@ strong {
   line-height: 1;
 }
 
-
 .footer-logo-text small {
   color: rgba(255, 255, 255, 0.5);
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.13em;
 }
-
 
 /* ---------------------------------------------------------
    BRAND TEXT
@@ -3083,7 +2908,6 @@ strong {
   line-height: 1.25;
 }
 
-
 .footer-description {
   max-width: 330px;
   margin: 0;
@@ -3092,7 +2916,6 @@ strong {
   line-height: 1.6;
 }
 
-
 /* =========================================================
    FOOTER COLUMNS
 ========================================================= */
@@ -3100,7 +2923,6 @@ strong {
 .footer-column {
   padding-top: 4px;
 }
-
 
 .footer-column h3 {
   margin: 0 0 18px;
@@ -3111,7 +2933,6 @@ strong {
   text-transform: uppercase;
 }
 
-
 .footer-column ul {
   display: flex;
   flex-direction: column;
@@ -3120,7 +2941,6 @@ strong {
   padding: 0;
   list-style: none;
 }
-
 
 .footer-column a {
   display: inline-block;
@@ -3133,12 +2953,10 @@ strong {
     transform var(--transition);
 }
 
-
 .footer-column a:hover {
   color: var(--bwa-white);
   transform: translateX(3px);
 }
-
 
 /* =========================================================
    COMPACT CTA
@@ -3157,7 +2975,6 @@ strong {
   background: rgba(255, 255, 255, 0.035);
 }
 
-
 /* ---------------------------------------------------------
    CTA TEXT
 --------------------------------------------------------- */
@@ -3165,7 +2982,6 @@ strong {
 .footer-cta > div {
   padding-left: 5px;
 }
-
 
 .footer-cta > div > span {
   display: block;
@@ -3177,7 +2993,6 @@ strong {
   text-transform: uppercase;
 }
 
-
 .footer-cta h3 {
   margin: 0;
   color: var(--bwa-white);
@@ -3187,12 +3002,10 @@ strong {
   line-height: 1.2;
 }
 
-
 .footer-cta h3 em {
   color: var(--bwa-orange-light);
   font-weight: 400;
 }
-
 
 /* ---------------------------------------------------------
    CTA BUTTON
@@ -3220,12 +3033,10 @@ strong {
     transform var(--transition);
 }
 
-
 .footer-cta-button span {
   font-size: 13px;
   transition: transform 0.3s ease;
 }
-
 
 .footer-cta-button:hover {
   background: var(--bwa-white);
@@ -3233,11 +3044,9 @@ strong {
   transform: translateY(-2px);
 }
 
-
 .footer-cta-button:hover span {
   transform: translateX(3px);
 }
-
 
 /* =========================================================
    FOOTER BOTTOM
@@ -3253,7 +3062,6 @@ strong {
   border-top: 1px solid rgba(255, 255, 255, 0.09);
 }
 
-
 .footer-bottom p {
   margin: 0;
   color: rgba(255, 255, 255, 0.42);
@@ -3261,16 +3069,13 @@ strong {
   line-height: 1.4;
 }
 
-
 .footer-credit {
   text-align: right;
 }
 
-
 .footer-credit span {
   color: var(--bwa-orange-light);
 }
-
 
 /* =========================================================
    TABLET
@@ -3293,7 +3098,6 @@ strong {
   }
 
 }
-
 
 /* =========================================================
    MOBILE
@@ -3361,7 +3165,6 @@ strong {
   }
 
 }
-
 
 /* =========================================================
    SMALL MOBILE
@@ -3431,7 +3234,6 @@ strong {
     visibility 0.5s ease;
 }
 
-
 /* ---------------------------------------------------------
    LOADER RING
 --------------------------------------------------------- */
@@ -3445,7 +3247,6 @@ strong {
   animation: bwaLoaderSpin 0.9s linear infinite;
 }
 
-
 /* ---------------------------------------------------------
    LOADER COMPLETE
 --------------------------------------------------------- */
@@ -3455,7 +3256,6 @@ strong {
   visibility: hidden;
   pointer-events: none;
 }
-
 
 /* ---------------------------------------------------------
    ANIMATION
@@ -3483,15 +3283,14 @@ strong {
 
 }
 
-
-.reveal.visible {
+.reveal.visible,
+.reveal.is-visible {
 
   opacity: 1;
 
   transform: translateY(0);
 
 }
-
 
 /* =========================================================
    22. IMAGE HOVER
@@ -3504,13 +3303,11 @@ strong {
 
 }
 
-
 .image-frame:hover img {
 
   transform: scale(1.04);
 
 }
-
 
 /* =========================================================
    23. SELECTION
@@ -3524,7 +3321,6 @@ strong {
 
 }
 
-
 /* =========================================================
    24. SCROLLBAR
 ========================================================= */
@@ -3535,13 +3331,11 @@ strong {
 
 }
 
-
 ::-webkit-scrollbar-track {
 
   background: var(--bwa-cream);
 
 }
-
 
 ::-webkit-scrollbar-thumb {
 
@@ -3549,13 +3343,11 @@ strong {
 
 }
 
-
 ::-webkit-scrollbar-thumb:hover {
 
   background: var(--bwa-orange);
 
 }
-
 
 /* =========================================================
    25. TABLET
@@ -3569,13 +3361,11 @@ strong {
 
   }
 
-
   .site-nav {
 
     padding: 14px 0;
 
   }
-
 
   .display-title {
 
@@ -3583,28 +3373,24 @@ strong {
 
   }
 
-
   .programme-card {
 
-    grid-column: span 6;
+    grid-column: span 1;
 
   }
-
 
   .programme-card-large,
   .programme-card-wide {
 
-    grid-column: span 6;
+    grid-column: span 1;
 
   }
-
 
   .feature-panel {
 
     padding: 70px 7%;
 
   }
-
 
   .support-box {
 
@@ -3613,7 +3399,6 @@ strong {
   }
 
 }
-
 
 /* =========================================================
    26. TABLET / MOBILE NAVIGATION
@@ -3630,7 +3415,6 @@ strong {
 
   }
 
-
   .site-nav .navbar-collapse {
 
     margin-top: 15px;
@@ -3644,13 +3428,11 @@ strong {
 
   }
 
-
   .site-nav .nav-link {
 
     padding: 11px 5px !important;
 
   }
-
 
   .site-nav .nav-link::after {
 
@@ -3662,7 +3444,6 @@ strong {
 
   }
 
-
   .site-nav .btn-bwa {
 
     width: 100%;
@@ -3670,7 +3451,6 @@ strong {
     margin-top: 8px;
 
   }
-
 
   .section-heading-row {
 
@@ -3682,7 +3462,6 @@ strong {
 
   }
 
-
   .about-image,
   .about-image img {
 
@@ -3692,13 +3471,11 @@ strong {
 
   }
 
-
   .feature-section {
 
     grid-template-columns: 1fr;
 
   }
-
 
   .feature-image {
 
@@ -3706,13 +3483,11 @@ strong {
 
   }
 
-
   .feature-panel {
 
     min-height: 600px;
 
   }
-
 
   .support-box {
 
@@ -3722,7 +3497,6 @@ strong {
 
   }
 
-
   .support-actions {
 
     align-items: flex-start;
@@ -3730,7 +3504,6 @@ strong {
     flex-direction: row;
 
   }
-
 
   .footer-main {
 
@@ -3742,7 +3515,6 @@ strong {
   }
 
 }
-
 
 /* =========================================================
    27. MOBILE
@@ -3756,7 +3528,6 @@ strong {
 
   }
 
-
   .container {
 
     padding-left: 18px;
@@ -3764,7 +3535,6 @@ strong {
     padding-right: 18px;
 
   }
-
 
   .container-fluid {
 
@@ -3774,24 +3544,15 @@ strong {
 
   }
 
-
   .brand-mark {
-
-    width: 39px;
-
-    height: 39px;
-
-    font-size: 20px;
-
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
   }
 
-
-  .brand-text strong {
-
-    font-size: 20px;
-
+  .brand-mark img {
+    padding: 2px;
   }
-
 
   .brand-text small {
 
@@ -3799,13 +3560,11 @@ strong {
 
   }
 
-
   .hero {
 
     min-height: 720px;
 
   }
-
 
   .hero-bg-one {
 
@@ -3813,7 +3572,6 @@ strong {
       65% center;
 
   }
-
 
   .hero-overlay {
 
@@ -3826,13 +3584,11 @@ strong {
 
   }
 
-
   .hero-content .row {
 
     min-height: 720px !important;
 
   }
-
 
   .display-title {
 
@@ -3840,13 +3596,11 @@ strong {
 
   }
 
-
   .hero-copy {
 
     font-size: 16px;
 
   }
-
 
   .hero-actions {
 
@@ -3858,13 +3612,11 @@ strong {
 
   }
 
-
   .hero-scroll {
 
     display: none;
 
   }
-
 
   .fact {
 
@@ -3874,20 +3626,17 @@ strong {
 
   }
 
-
   .fact strong {
 
     font-size: 34px;
 
   }
 
-
   .fact span {
 
     font-size: 9px;
 
   }
-
 
   .about-image,
   .about-image img {
@@ -3898,7 +3647,6 @@ strong {
 
   }
 
-
   .programme-grid {
 
     display: grid;
@@ -3906,7 +3654,6 @@ strong {
     grid-template-columns: 1fr;
 
   }
-
 
   .programme-card,
   .programme-card-large,
@@ -3918,13 +3665,11 @@ strong {
 
   }
 
-
   .feature-image {
 
     min-height: 350px;
 
   }
-
 
   .feature-panel {
 
@@ -3934,7 +3679,6 @@ strong {
 
   }
 
-
   .feature-meta {
 
     grid-template-columns: 1fr;
@@ -3943,13 +3687,11 @@ strong {
 
   }
 
-
   .gallery-card {
 
     height: 390px;
 
   }
-
 
   .support-section {
 
@@ -3957,13 +3699,11 @@ strong {
 
   }
 
-
   .support-box {
 
     padding: 45px 28px;
 
   }
-
 
   .support-actions {
 
@@ -3973,13 +3713,11 @@ strong {
 
   }
 
-
   .contact-form {
 
     padding: 30px 22px;
 
   }
-
 
   .footer-main {
 
@@ -3991,13 +3729,11 @@ strong {
 
   }
 
-
   .footer-brand {
 
     grid-column: 1 / -1;
 
   }
-
 
   .footer-bottom {
 
@@ -4009,13 +3745,11 @@ strong {
 
   }
 
-
   .boichitro-team-section {
 
     padding: 75px 0;
 
   }
-
 
   .boichitro-section-heading {
 
@@ -4023,13 +3757,11 @@ strong {
 
   }
 
-
   .boichitro-team-title {
 
     font-size: 42px;
 
   }
-
 
   .boichitro-team-intro {
 
@@ -4039,13 +3771,11 @@ strong {
 
   }
 
-
   .boichitro-team-image {
 
     aspect-ratio: 4 / 4.8;
 
   }
-
 
   .boichitro-team-overlay {
 
@@ -4054,7 +3784,6 @@ strong {
   }
 
 }
-
 
 /* =========================================================
    28. SMALL MOBILE
@@ -4068,13 +3797,11 @@ strong {
 
   }
 
-
   .lead-copy {
 
     font-size: 17px;
 
   }
-
 
   .programme-card {
 
@@ -4082,13 +3809,11 @@ strong {
 
   }
 
-
   .programme-card h3 {
 
     font-size: 30px;
 
   }
-
 
   .approach-item {
 
@@ -4098,13 +3823,11 @@ strong {
 
   }
 
-
   .approach-item h3 {
 
     font-size: 24px;
 
   }
-
 
   .gallery-card {
 
@@ -4112,13 +3835,11 @@ strong {
 
   }
 
-
   .footer-main {
 
     grid-template-columns: 1fr;
 
   }
-
 
   .footer-brand {
 
@@ -4127,7 +3848,6 @@ strong {
   }
 
 }
-
 
 /* =========================================================
    29. ACCESSIBILITY
@@ -4145,7 +3865,6 @@ select:focus-visible {
 
 }
 
-
 /* =========================================================
    30. REDUCED MOTION
 ========================================================= */
@@ -4157,7 +3876,6 @@ select:focus-visible {
     scroll-behavior: auto;
 
   }
-
 
   *,
   *::before,
@@ -4173,4 +3891,568 @@ select:focus-visible {
 
   }
 
+}
+/* =========================================================
+   COMMUNITY MOMENTS
+   SEAMLESS INFINITE CIRCULAR GALLERY
+
+   BOICHITRO WELFARE ASSOCIATION
+========================================================= */
+
+/* =========================================================
+   01. GALLERY SECTION
+========================================================= */
+
+.gallery-section {
+
+  position: relative;
+
+  overflow: hidden;
+
+  background: var(--bwa-cream, #f8f7f2);
+
+}
+
+/* =========================================================
+   02. GALLERY VIEWPORT
+========================================================= */
+
+.community-swiper.community-infinite {
+
+  --gallery-gap: 30px;
+
+  --gallery-card-width: calc(
+    (100cqw - 75px) / 3.5
+  );
+
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+
+  max-width: 100%;
+
+  padding: 0 0 40px;
+
+  overflow: hidden;
+
+  container-type: inline-size;
+
+  touch-action: pan-y;
+
+}
+
+/* =========================================================
+   03. INFINITE ANIMATION TRACK
+========================================================= */
+
+.community-infinite .swiper-wrapper {
+
+  position: relative;
+
+  display: flex !important;
+
+  flex-direction: row !important;
+
+  flex-wrap: nowrap !important;
+
+  align-items: stretch;
+
+  justify-content: flex-start;
+
+  width: max-content !important;
+
+  height: auto !important;
+
+  gap: 0 !important;
+
+  margin: 0;
+
+  padding: 0;
+
+  transition: none !important;
+
+  animation:
+    communityCircularLoop
+    var(--marquee-duration, 45s)
+    linear
+    infinite;
+
+  will-change: transform;
+
+}
+
+/* =========================================================
+   04. IDENTICAL IMAGE GROUPS
+
+   The trailing gap ensures seamless spacing between
+   the last image and the first image.
+========================================================= */
+
+.community-infinite .community-marquee-group {
+
+  display: flex;
+
+  flex-direction: row;
+
+  flex-wrap: nowrap;
+
+  align-items: stretch;
+
+  flex: 0 0 auto;
+
+  width: max-content;
+
+  gap: var(--gallery-gap);
+
+  padding-right: var(--gallery-gap);
+
+  margin: 0;
+
+}
+
+/* =========================================================
+   05. CONTINUOUS LEFT-TO-RIGHT MOTION
+
+   The animation resets between two identical image
+   groups, making the reset visually invisible.
+========================================================= */
+
+@keyframes communityCircularLoop {
+
+  from {
+
+    transform: translate3d(
+      calc(-1 * var(--marquee-distance, 0px)),
+      0,
+      0
+    );
+
+  }
+
+  to {
+
+    transform: translate3d(0, 0, 0);
+
+  }
+
+}
+
+/* =========================================================
+   06. GALLERY CARDS
+========================================================= */
+
+.community-infinite .gallery-card {
+
+  position: relative;
+
+  display: block;
+
+  flex: 0 0 auto !important;
+
+  width: var(--gallery-card-width) !important;
+
+  min-width: var(--gallery-card-width);
+
+  height: 480px;
+
+  margin: 0 !important;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  background: #183c2b;
+
+  transform: none !important;
+
+  transition: none;
+
+}
+
+/* =========================================================
+   07. GALLERY IMAGES
+========================================================= */
+
+.community-infinite .gallery-card img {
+
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  max-width: none;
+
+  object-fit: cover;
+
+  object-position: center;
+
+  transition: transform 0.7s ease;
+
+  backface-visibility: hidden;
+
+}
+
+.community-infinite .gallery-card:hover img {
+
+  transform: scale(1.06);
+
+}
+
+/* =========================================================
+   08. IMAGE GRADIENT OVERLAY
+========================================================= */
+
+.community-infinite .gallery-card::after {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 1;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+
+    to top,
+
+    rgba(16, 41, 30, 0.78),
+
+    rgba(16, 41, 30, 0.15) 35%,
+
+    transparent 60%
+
+  );
+
+}
+
+/* =========================================================
+   09. IMAGE CAPTIONS
+========================================================= */
+
+.community-infinite .gallery-card span {
+
+  position: absolute;
+
+  left: 25px;
+
+  bottom: 25px;
+
+  z-index: 2;
+
+  color: #ffffff;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.14em;
+
+  line-height: 1.5;
+
+  text-transform: uppercase;
+
+}
+
+/* =========================================================
+   10. DISABLE OLD SWIPER CONTROLS
+
+   Swiper pagination is no longer required for the
+   continuous circular animation.
+========================================================= */
+
+.community-infinite .swiper-pagination,
+
+.community-infinite .swiper-button-next,
+
+.community-infinite .swiper-button-prev,
+
+.community-infinite .swiper-scrollbar {
+
+  display: none !important;
+
+}
+
+/* =========================================================
+   11. PAUSE AND RESUME CONTROL
+========================================================= */
+
+.community-marquee-control {
+
+  display: block;
+
+  margin: 18px auto 0;
+
+  padding: 6px 14px;
+
+  border: 1px solid rgba(24, 60, 43, 0.20);
+
+  border-radius: 2px;
+
+  background: transparent;
+
+  color: #183c2b;
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+
+}
+
+.community-marquee-control:hover {
+
+  background: #183c2b;
+
+  color: #ffffff;
+
+}
+
+.community-marquee-control:focus-visible {
+
+  outline: 2px solid #e67e22;
+
+  outline-offset: 4px;
+
+}
+
+.community-infinite.marquee-paused .swiper-wrapper {
+
+  animation-play-state: paused;
+
+}
+
+/* =========================================================
+   12. RESPONSIVE — DESKTOP
+========================================================= */
+
+@media (max-width: 1199px) {
+
+  .community-swiper.community-infinite {
+
+    --gallery-gap: 28px;
+
+    --gallery-card-width: calc(
+      (100cqw - 56px) / 3
+    );
+
+  }
+
+  .community-infinite .gallery-card {
+
+    height: 430px;
+
+  }
+
+}
+
+/* =========================================================
+   13. RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 991px) {
+
+  .community-swiper.community-infinite {
+
+    --gallery-gap: 24px;
+
+    --gallery-card-width: calc(
+      (100cqw - 36px) / 2.5
+    );
+
+  }
+
+  .community-infinite .gallery-card {
+
+    height: 380px;
+
+  }
+
+}
+
+/* =========================================================
+   14. RESPONSIVE — SMALL TABLET
+========================================================= */
+
+@media (max-width: 767px) {
+
+  .community-swiper.community-infinite {
+
+    --gallery-gap: 20px;
+
+    --gallery-card-width: calc(
+      (100cqw - 20px) / 2
+    );
+
+  }
+
+  .community-infinite .gallery-card {
+
+    height: 340px;
+
+  }
+
+  .community-infinite .gallery-card span {
+
+    left: 18px;
+
+    bottom: 18px;
+
+    font-size: 10px;
+
+  }
+
+}
+
+/* =========================================================
+   15. RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 575px) {
+
+  .community-swiper.community-infinite {
+
+    --gallery-gap: 16px;
+
+    --gallery-card-width: 82cqw;
+
+  }
+
+  .community-infinite .gallery-card {
+
+    height: 360px;
+
+  }
+
+}
+
+/* =========================================================
+   16. RESPONSIVE — SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+  .community-infinite .gallery-card {
+
+    height: 300px;
+
+  }
+
+}
+
+/* =========================================================
+   17. REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .community-swiper.community-infinite {
+
+    overflow-x: auto;
+
+  }
+
+  .community-infinite .swiper-wrapper {
+
+    animation: none !important;
+
+    transform: none !important;
+
+    will-change: auto;
+
+  }
+
+  .community-infinite .community-marquee-duplicate {
+
+    display: none;
+
+  }
+
+  .community-infinite .community-marquee-control {
+
+    display: none;
+
+  }
+
+  .community-infinite .gallery-card img {
+
+    transition: none;
+
+  }
+
+}
+
+/* =========================================================
+   END — COMMUNITY INFINITE CIRCULAR GALLERY
+========================================================= */
+
+/* FINAL DESIGN REFINEMENTS — FrostyFalcon */
+:root { --nav-offset: 96px; }
+html { scroll-padding-top: var(--nav-offset); }
+.site-nav { z-index: 1030; background: rgba(255,255,255,.97); }
+.site-nav .container { gap: 8px; }
+.site-nav .navbar-brand { margin-right: clamp(8px, 1.5vw, 24px); }
+.site-nav .nav-link { white-space: nowrap; }
+.site-nav .btn-bwa { white-space: nowrap; }
+.hero-content > .row { min-height: 100svh !important; padding-top: calc(var(--nav-offset) + 32px); }
+.hero-overlay, .gallery-card::after, .support-box::after { pointer-events: none; }
+.btn-bwa { gap: 10px; background: #ad4d08; border-color: #ad4d08; }
+.initiative-actions .btn-bwa { background: #ad4d08; border-color: #ad4d08; }
+.initiative-actions .btn-bwa:hover { color: var(--bwa-green) !important; }
+.programme-card.accent-card { background: #ad4d08; border-color: #ad4d08; }
+.programme-card.accent-card:hover { background: #923e06; border-color: #923e06; }
+.programme-card.accent-card p { color: #fff; }
+.programme-card, .initiative-feature-content, .footer-column { min-width: 0; overflow-wrap: anywhere; }
+.programme-card p { font-size: 14px; }
+.boichitro-team-card:focus-within .boichitro-team-overlay { opacity: 1; }
+.initiatives-section .initiative-description { margin-bottom: 18px; max-width: none; }
+.initiatives-section .initiative-feature-content { padding: clamp(24px, 4vw, 60px); }
+.initiatives-section .initiative-feature-image { transform: none; }
+.footer-bottom p { color: rgba(255,255,255,.72); font-size: 12px; }
+.footer-credit a { color: var(--bwa-orange-light); font-weight: 700; text-underline-offset: 4px; }
+.footer-credit a:hover, .footer-credit a:focus-visible { color: #fff; text-decoration: underline; }
+.community-swiper { overflow: hidden; }
+.community-swiper:not(.community-infinite) .swiper-wrapper { transition-timing-function: linear; }
+.community-swiper .swiper-slide { flex-shrink: 0; }
+@media (min-width: 992px) and (max-width: 1199px) {
+  .site-nav .nav-link { padding-inline: 6px !important; font-size: 12px; }
+  .site-nav .brand { gap: 7px; }
+  .site-nav .brand-mark { width: 46px; height: 46px; min-width: 46px; }
+  .site-nav .brand-text strong { font-size: 20px; }
+  .site-nav .btn-bwa { padding-inline: 12px; }
+}
+@media (max-width: 991px) {
+  .site-nav .navbar-collapse { max-height: calc(100svh - var(--nav-offset)); overflow-y: auto; }
+}
+@media (max-width: 767px) {
+  :root { --nav-offset: 80px; }
+  .site-nav .brand-mark { width: 46px; height: 46px; min-width: 46px; }
+  .hero-content > .row { padding-top: 120px; }
+  .hero-actions, .support-actions { gap: 16px; }
+  .footer-credit { text-align: left; }
+}
+@media (hover: none) {
+  .boichitro-team-overlay { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal.visible, .reveal.is-visible { opacity: 1; transform: none; }
+  .community-infinite .swiper-wrapper { animation: none !important; transform: none !important; }
 }
